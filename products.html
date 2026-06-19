@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products — QuoteSystemX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-logo">
+        <span class="logo-icon">QSX</span>
+        QuoteSystemX
+      </a>
+      <ul class="navbar-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="products.html" class="active">Products</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>Products</h1>
+      <div class="accent-line"></div>
+      <p>A distributed, fault-tolerant ecosystem of services. Each component is independently deployable, observable, and replaceable.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-tag">Core Engine</div>
+      <h2 class="section-title">RecipientOFQuotes</h2>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-xl);">
+        The heart of our trading platform. Real-time quote collection, technical analysis, RL inference, and order execution.
+      </p>
+      <div class="product-card" style="margin-bottom: var(--spacing-2xl);">
+        <div class="product-name">RecipientOFQuotes</div>
+        <div class="product-desc">
+          Collects real-time market quotes via WebSocket from Binance, Bybit, and StonFi.
+          Calculates technical indicators (RSI, MACD, Bollinger Bands, ATR) in zero-copy pipelines.
+          Runs RL models to generate forecasts and executes trades using Kelly Criterion position sizing.
+          All without human intervention.
+        </div>
+        <div class="product-meta">
+          <span class="product-tag">Go 1.23+</span>
+          <span class="product-tag">WebSocket</span>
+          <span class="product-tag">Kelly Criterion</span>
+          <span class="product-tag">RL Inference</span>
+          <span class="product-tag">Real-time</span>
+        </div>
+      </div>
+
+      <div class="section-tag" style="margin-top: var(--spacing-2xl);">Analytics</div>
+      <h2 class="section-title">RecipientOFQuotes-Worker</h2>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-xl);">
+        Off-chain optimization and analytics. Genetic algorithms, strategy A/B testing, and model training.
+      </p>
+      <div class="product-card" style="margin-bottom: var(--spacing-2xl);">
+        <div class="product-name">Worker</div>
+        <div class="product-desc">
+          Runs genetic algorithm optimization to continuously tune strategy parameters. A/B testing of
+          competing strategies in production shadow mode. Meta Learning and Transfer Learning cycles
+          to adapt models across market regimes. All analytics stored in ClickHouse for historical analysis.
+        </div>
+        <div class="product-meta">
+          <span class="product-tag">Genetic Algorithm</span>
+          <span class="product-tag">A/B Testing</span>
+          <span class="product-tag">Meta Learning</span>
+          <span class="product-tag">ClickHouse</span>
+        </div>
+      </div>
+
+      <div class="section-tag" style="margin-top: var(--spacing-2xl);">Prediction</div>
+      <h2 class="section-title">Gorgonia Service</h2>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-xl);">
+        Neural network price prediction. Go-native deep learning without Python bridges.
+      </p>
+      <div class="product-card" style="margin-bottom: var(--spacing-2xl);">
+        <div class="product-name">Gorgonia Neural Service</div>
+        <div class="product-desc">
+          Neural network price prediction service built on the Gorgonia library. Model versioning with
+          ClickHouse-backed storage. REST and WebSocket APIs for inference. GPU-aware memory management
+          for batch prediction. Models are versioned, monitored, and automatically rolled back on degradation.
+        </div>
+        <div class="product-meta">
+          <span class="product-tag">Gorgonia</span>
+          <span class="product-tag">Deep Learning</span>
+          <span class="product-tag">REST API</span>
+          <span class="product-tag">WebSocket</span>
+          <span class="product-tag">GPU</span>
+        </div>
+      </div>
+
+      <div class="section-tag" style="margin-top: var(--spacing-2xl);">Simulation</div>
+      <h2 class="section-title">StonFi Emulator</h2>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-xl);">
+        Safe strategy validation. Full TON blockchain simulation without mainnet risk.
+      </p>
+      <div class="product-card">
+        <div class="product-name">StonFi Emulator</div>
+        <div class="product-desc">
+          A full-featured, mathematically accurate emulator of the StonFi DEX on the TON blockchain.
+          Used by agents and researchers for safe strategy testing before production deployment.
+          Simulates order book dynamics, slippage, fee structures, and network latency.
+          Every strategy passes through the emulator before touching real capital.
+        </div>
+        <div class="product-meta">
+          <span class="product-tag">TON</span>
+          <span class="product-tag">StonFi</span>
+          <span class="product-tag">DEX Simulation</span>
+          <span class="product-tag">Strategy Validation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-tag">Shared Infrastructure</div>
+      <h2 class="section-title">model-ML Library</h2>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">
+        The internal Go library that powers every ML component. Shared code, not duplicated effort.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon green">LF</div>
+          <h3>Lock-Free Queues</h3>
+          <p>SPSC and MPMC queue implementations with zero-allocation hot paths. Backbone of all inter-goroutine communication.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon blue">CA</div>
+          <h3>Adaptive Caching</h3>
+          <p>LRU, LFU, and ARC with lock-free reads. Self-tuning based on access patterns. Critical for market data replay.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon amber">DQ</div>
+          <h3>Q-Learning</h3>
+          <p>Deep Q-Networks with experience replay, target networks, and double Q-learning. GPU-aware memory management.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-logo">
+            <span class="logo-icon">QSX</span>
+            QuoteSystemX
+          </a>
+          <p>Autonomous algorithmic trading systems. Engineering precision since 2024.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Products</h5>
+          <ul>
+            <li><a href="products.html">RecipientOFQuotes</a></li>
+            <li><a href="products.html">Worker</a></li>
+            <li><a href="products.html">Gorgonia</a></li>
+            <li><a href="products.html">Emulator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="technology.html">Technology</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="contact.html">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Connect</h5>
+          <ul>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://github.com/QuoteSystemX" target="_blank">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 QuoteSystemX. All rights reserved.</span>
+        <div class="footer-social">
+          <a href="https://github.com/QuoteSystemX" target="_blank">GitHub</a>
+          <a href="mailto:contact@quotesystemx.io">Email</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

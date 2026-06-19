@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technology — QuoteSystemX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-logo">
+        <span class="logo-icon">QSX</span>
+        QuoteSystemX
+      </a>
+      <ul class="navbar-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="technology.html" class="active">Technology</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>Technology</h1>
+      <div class="accent-line"></div>
+      <p>Go 1.23+, lock-free concurrency, reinforcement learning, and real-time market data processing. Every component is designed for zero-copy throughput and sub-millisecond decisions.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-tag">Core Stack</div>
+      <h2 class="section-title">Go. And Only Go.</h2>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">One language for production. No polyglot complexity. Go 1.23+ with full generics support.</p>
+      <div class="two-col-layout">
+        <div>
+          <div class="code-block">
+            <span class="keyword">package</span> main<br><br>
+            <span class="keyword">import</span> (<br>
+            &nbsp;&nbsp;<span class="string">"context"</span><br>
+            &nbsp;&nbsp;<span class="string">"log/slog"</span><br>
+            &nbsp;&nbsp;<span class="string">"github.com/puzpuzpuz/xsync"</span><br>
+            )<br><br>
+            <span class="keyword">func</span> <span class="func">main</span>() {<br>
+            &nbsp;&nbsp;<span class="comment">// Lock-free map for hot paths</span><br>
+            &nbsp;&nbsp;quotes := xsync.NewMapOf[<span class="type">string</span>, <span class="type">*Quote</span>]()<br>
+            &nbsp;&nbsp;<br>
+            &nbsp;&nbsp;slog.Info(<span class="string">"system initialized"</span>,<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"engine"</span>, <span class="string">"RecipientOFQuotes"</span>,<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"latency"</span>, <span class="string">"&lt;15μs"</span>,<br>
+            &nbsp;&nbsp;)<br>
+            }
+          </div>
+        </div>
+        <div>
+          <h3 style="margin-bottom: var(--spacing-md); font-size: 1.25rem;">Key Libraries</h3>
+          <ul class="feature-list">
+            <li><strong>puzpuzpuz/xsync</strong> — Lock-free concurrent maps for hot paths</li>
+            <li><strong>gorgonia/gorgonia</strong> — Go-native neural network computation graph</li>
+            <li><strong>mark3labs/mcp-go</strong> — MCP server framework for agent communication</li>
+            <li><strong>model-ML</strong> — Internal RL library: lock-free queues, adaptive caching, Q-learning</li>
+            <li><strong>stdlib log/slog</strong> — Structured logging with zero-allocation paths</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-tag">Concurrency</div>
+      <h2 class="section-title">Lock-Free by Default</h2>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">
+        Mutexes are the exception, not the rule. Lock-free data structures eliminate
+        contention on hot paths — critical when processing millions of quotes per second.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon green">⚡</div>
+          <h3>Lock-Free Maps</h3>
+          <p>xsync.MapOf provides concurrent, lock-free map access for symbol-quote mappings, account states, and order books. No GOMAXPROCS scaling issues.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon amber">∞</div>
+          <h3>Lock-Free Queues</h3>
+          <p>model-ML provides lock-free SPSC and MPMC queues for inter-goroutine communication. Zero allocations in the hot path. Bounded and unbounded variants.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon blue">📊</div>
+          <h3>Adaptive Caching</h3>
+          <p>LRU, LFU, and ARC caching strategies with lock-free read paths. Self-tuning based on access patterns. Critical for market data replay and indicator calculations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-tag">Machine Learning</div>
+      <h2 class="section-title">Reinforcement Learning Stack</h2>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">
+        model-ML is our internal Go library for reinforcement learning. Written in Go — no Python bridge, no CGo overhead.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon green">DQN</div>
+          <h3>Deep Q-Networks</h3>
+          <p>State-of-the-art DQN implementation with experience replay, target networks, and double Q-learning. Built on lock-free memory management for GPU awareness.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon blue">GR</div>
+          <h3>Genetic Optimization</h3>
+          <p>Population-based hyperparameter optimization. Crossover, mutation, and selection operators implemented in pure Go. Parallel fitness evaluation across worker pool.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon amber">ML</div>
+          <h3>Meta Learning</h3>
+          <p>Continuous learning across trading sessions. Transfer learning between market regimes. Model versioning and A/B testing in production with automated rollback.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-tag">Infrastructure</div>
+      <h2 class="section-title">Cloud-Native Deployment</h2>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">
+        k3s on bare metal. Helmfile for everything. Longhorn for persistent storage. VictoriaMetrics for observability.
+      </p>
+      <div class="grid-4">
+        <div class="card" style="text-align: center; padding: var(--spacing-lg);">
+          <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent); font-family: var(--font-mono); margin-bottom: var(--spacing-sm);">k3s</div>
+          <p style="font-size: 0.8125rem;">Lightweight Kubernetes</p>
+        </div>
+        <div class="card" style="text-align: center; padding: var(--spacing-lg);">
+          <div style="font-size: 1.5rem; font-weight: 700; color: var(--amber); font-family: var(--font-mono); margin-bottom: var(--spacing-sm);">Helmfile</div>
+          <p style="font-size: 0.8125rem;">Declarative Deployments</p>
+        </div>
+        <div class="card" style="text-align: center; padding: var(--spacing-lg);">
+          <div style="font-size: 1.5rem; font-weight: 700; color: var(--green); font-family: var(--font-mono); margin-bottom: var(--spacing-sm);">VM</div>
+          <p style="font-size: 0.8125rem;">VictoriaMetrics</p>
+        </div>
+        <div class="card" style="text-align: center; padding: var(--spacing-lg);">
+          <div style="font-size: 1.5rem; font-weight: 700; color: var(--blue); font-family: var(--font-mono); margin-bottom: var(--spacing-sm);">LH</div>
+          <p style="font-size: 0.8125rem;">Longhorn Storage</p>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top: var(--spacing-lg);">
+        <div class="card">
+          <h3>PostgreSQL</h3>
+          <p>Relational state for accounts, orders, and configuration. ACID compliance where it matters.</p>
+        </div>
+        <div class="card">
+          <h3>ClickHouse</h3>
+          <p>Time-series analytics. Market data, model metrics, performance statistics. Columnar storage for fast aggregations.</p>
+        </div>
+        <div class="card">
+          <h3>Grafana</h3>
+          <p>Real-time dashboards. System metrics, trading performance, model accuracy. Every component exposes /metrics.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-logo">
+            <span class="logo-icon">QSX</span>
+            QuoteSystemX
+          </a>
+          <p>Autonomous algorithmic trading systems. Engineering precision since 2024.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Products</h5>
+          <ul>
+            <li><a href="products.html">RecipientOFQuotes</a></li>
+            <li><a href="products.html">Worker</a></li>
+            <li><a href="products.html">Gorgonia</a></li>
+            <li><a href="products.html">Emulator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="technology.html">Technology</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="contact.html">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Connect</h5>
+          <ul>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://github.com/QuoteSystemX" target="_blank">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 QuoteSystemX. All rights reserved.</span>
+        <div class="footer-social">
+          <a href="https://github.com/QuoteSystemX" target="_blank">GitHub</a>
+          <a href="mailto:contact@quotesystemx.io">Email</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

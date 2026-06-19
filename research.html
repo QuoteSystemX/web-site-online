@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research — QuoteSystemX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-logo">
+        <span class="logo-icon">QSX</span>
+        QuoteSystemX
+      </a>
+      <ul class="navbar-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="research.html" class="active">Research</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>Research</h1>
+      <div class="accent-line"></div>
+      <p>Financial mathematics, reinforcement learning, and optimal position sizing. Our research is validated through the emulator before any production deployment.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-tag">Position Sizing</div>
+      <h2 class="section-title">Kelly Criterion</h2>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-xl);">
+        The mathematical foundation of every position we take. No hardcoded lot sizes, no intuition — just optimal growth.
+      </p>
+      <div class="two-col-layout">
+        <div>
+          <div class="equation">
+            f* = (bp - q) / b
+          </div>
+          <p style="color: var(--text-secondary); font-size: 0.875rem; text-align: center; margin-top: var(--spacing-sm); font-family: var(--font-mono);">
+            f* = fraction to bet · b = net odds · p = win probability · q = loss probability
+          </p>
+          <div style="margin-top: var(--spacing-lg);">
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+              The Kelly Criterion maximizes the expected logarithm of wealth. In trading,
+              it prevents overbetting (risk of ruin) and underbetting (suboptimal growth).
+              Every strategy's Kelly fraction is computed dynamically based on historical
+              win rates, current volatility, and regime detection.
+            </p>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="border-color: var(--border-accent);">
+            <h3 style="color: var(--accent); margin-bottom: var(--spacing-md);">Why Kelly?</h3>
+            <ul class="feature-list">
+              <li><strong>Mathematically optimal</strong> — Maximizes long-term growth rate</li>
+              <li><strong>Risk-aware</strong> — Naturally sizes down in high-volatility regimes</li>
+              <li><strong>No parameters</strong> — Only requires win probability and odds</li>
+              <li><strong>Bankroll preservation</strong> — Cannot bet more than edge allows</li>
+              <li><strong>Fraud detection</strong> — Sudden Kelly deviations trigger circuit breakers</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-tag">Reinforcement Learning</div>
+      <h2 class="section-title">RL-Based Trading</h2>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">
+        We treat trading as a sequential decision problem. The agent learns optimal policies through continuous interaction with market data.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon green">DQN</div>
+          <h3>Deep Q-Networks</h3>
+          <p>State: market indicators, order book, portfolio. Action: buy/sell/hold quantities. Reward: PnL with risk penalty. Experience replay breaks temporal correlations.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon blue">PP</div>
+          <h3>Policy Gradients</h3>
+          <p>Direct policy optimization for continuous action spaces. PPO and A2C implementations with generalized advantage estimation (GAE).</p>
+        </div>
+        <div class="card">
+          <div class="card-icon amber">MV</div>
+          <h3>Multi-Agent Systems</h3>
+          <p>Multiple RL agents operating on different timeframes and instruments. Centralized critic, decentralized execution (CTDE) architecture.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-tag">Technical Indicators</div>
+      <h2 class="section-title">Market Signal Processing</h2>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">
+        Every indicator is computed in zero-copy Go pipelines. No unnecessary allocations — every nanosecond counts.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon green">RSI</div>
+          <h3>RSI</h3>
+          <p>Relative Strength Index with customizable periods and smoothing. Wilder's and exponential variants. Oversold/overbought regime detection.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon blue">MACD</div>
+          <h3>MACD</h3>
+          <p>Moving Average Convergence Divergence. Signal line crossovers, histogram divergence, and momentum regime classification.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon amber">BB</div>
+          <h3>Bollinger Bands</h3>
+          <p>Volatility-based envelopes. Band width indicates market regime. Squeeze detection for breakout prediction.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon red">ATR</div>
+          <h3>ATR</h3>
+          <p>Average True Range for volatility-adjusted position sizing. Used as direct input to Kelly Criterion calculation.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon green">OB</div>
+          <h3>Order Book</h3>
+          <p>Real-time order book imbalance, depth pressure, and bid-ask spread analysis. Microstructure signals for short-term prediction.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon blue">VF</div>
+          <h3>Volume Profile</h3>
+          <p>Volume-weighted price levels. High-volume nodes as support/resistance. Delta analysis for directional conviction.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-tag">Optimization</div>
+      <h2 class="section-title">Meta Learning &amp; Transfer Learning</h2>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">
+        Models don't stay static. They learn across trading sessions, adapt to new regimes, and continuously improve.
+      </p>
+      <div class="two-col-layout">
+        <div class="card">
+          <div class="card-icon amber">ML</div>
+          <h3>Meta Learning</h3>
+          <p style="color: var(--text-secondary); line-height: 1.7;">
+            Model-agnostic meta-learning (MAML) enables rapid adaptation to new market conditions.
+            After just K=10 episodes in a new regime, the model achieves near-optimal performance.
+            The outer loop runs continuously on the Worker service.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon blue">TL</div>
+          <h3>Transfer Learning</h3>
+          <p style="color: var(--text-secondary); line-height: 1.7;">
+            Knowledge from liquid markets transfers to less liquid ones. Feature extractor layers
+            are frozen, only the policy head is fine-tuned. Reduces cold-start time by 80%.
+            Cross-exchange and cross-instrument transfer supported.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-logo">
+            <span class="logo-icon">QSX</span>
+            QuoteSystemX
+          </a>
+          <p>Autonomous algorithmic trading systems. Engineering precision since 2024.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Products</h5>
+          <ul>
+            <li><a href="products.html">RecipientOFQuotes</a></li>
+            <li><a href="products.html">Worker</a></li>
+            <li><a href="products.html">Gorgonia</a></li>
+            <li><a href="products.html">Emulator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="technology.html">Technology</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="contact.html">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Connect</h5>
+          <ul>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://github.com/QuoteSystemX" target="_blank">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 QuoteSystemX. All rights reserved.</span>
+        <div class="footer-social">
+          <a href="https://github.com/QuoteSystemX" target="_blank">GitHub</a>
+          <a href="mailto:contact@quotesystemx.io">Email</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

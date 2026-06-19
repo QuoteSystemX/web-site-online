@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &amp; Careers — QuoteSystemX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-logo">
+        <span class="logo-icon">QSX</span>
+        QuoteSystemX
+      </a>
+      <ul class="navbar-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+      <button class="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>Contact &amp; Careers</h1>
+      <div class="accent-line"></div>
+      <p>Interested in autonomous trading systems? Want to join a team that builds the future of algorithmic finance? Reach out.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        <div>
+          <div class="section-tag">Get in Touch</div>
+          <h2 class="section-title">Contact Us</h2>
+          <p class="section-subtitle" style="margin-bottom: var(--spacing-xl);">
+            Whether you're a potential partner, researcher, or just curious — we'd love to hear from you.
+          </p>
+          <div class="contact-form">
+            <form onsubmit="event.preventDefault(); alert('Thank you for your message. We will get back to you soon.');">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your name" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+              </div>
+              <div class="form-group">
+                <label for="subject">Subject</label>
+                <select id="subject" name="subject">
+                  <option value="general">General Inquiry</option>
+                  <option value="partnership">Partnership</option>
+                  <option value="careers">Careers</option>
+                  <option value="research">Research Collaboration</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="Your message..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+          </div>
+        </div>
+        <div>
+          <div class="section-tag">Join Us</div>
+          <h2 class="section-title">Careers</h2>
+          <p class="section-subtitle" style="margin-bottom: var(--spacing-xl);">
+            We're building autonomous trading systems with Go, RL, and distributed systems. If that excites you, you belong here.
+          </p>
+
+          <div class="card" style="margin-bottom: var(--spacing-lg);">
+            <div class="card-icon green">GO</div>
+            <h3>Senior Go Engineer</h3>
+            <p style="margin-bottom: var(--spacing-md);">Build the core trading engine. Lock-free concurrency, WebSocket streams, order execution. You own the hot path.</p>
+            <div class="product-meta">
+              <span class="product-tag">Go 1.23+</span>
+              <span class="product-tag">Concurrency</span>
+              <span class="product-tag">Distributed Systems</span>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom: var(--spacing-lg);">
+            <div class="card-icon amber">RL</div>
+            <h3>RL Research Engineer</h3>
+            <p style="margin-bottom: var(--spacing-md);">Develop and train reinforcement learning agents for trading. DQN, PPO, Meta Learning. Experience with financial time series preferred.</p>
+            <div class="product-meta">
+              <span class="product-tag">Reinforcement Learning</span>
+              <span class="product-tag">Go/Python</span>
+              <span class="product-tag">Statistics</span>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom: var(--spacing-lg);">
+            <div class="card-icon blue">IN</div>
+            <h3>Infrastructure Engineer</h3>
+            <p style="margin-bottom: var(--spacing-md);">k3s, Helmfile, VictoriaMetrics, Grafana. Keep our trading infrastructure running at 99.97% uptime. Observability-first mindset.</p>
+            <div class="product-meta">
+              <span class="product-tag">Kubernetes</span>
+              <span class="product-tag">Helmfile</span>
+              <span class="product-tag">Monitoring</span>
+            </div>
+          </div>
+
+          <div style="margin-top: var(--spacing-lg); padding: var(--spacing-lg); border: 1px solid var(--border); border-radius: var(--radius-md);">
+            <p style="color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.7;">
+              <strong style="color: var(--text-primary);">No recruiters.</strong> We hire directly. Send your resume and a note about what
+              you'd build to <a href="mailto:careers@quotesystemx.io">careers@quotesystemx.io</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-logo">
+            <span class="logo-icon">QSX</span>
+            QuoteSystemX
+          </a>
+          <p>Autonomous algorithmic trading systems. Engineering precision since 2024.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Products</h5>
+          <ul>
+            <li><a href="products.html">RecipientOFQuotes</a></li>
+            <li><a href="products.html">Worker</a></li>
+            <li><a href="products.html">Gorgonia</a></li>
+            <li><a href="products.html">Emulator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="technology.html">Technology</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="contact.html">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Connect</h5>
+          <ul>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://github.com/QuoteSystemX" target="_blank">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 QuoteSystemX. All rights reserved.</span>
+        <div class="footer-social">
+          <a href="https://github.com/QuoteSystemX" target="_blank">GitHub</a>
+          <a href="mailto:contact@quotesystemx.io">Email</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
