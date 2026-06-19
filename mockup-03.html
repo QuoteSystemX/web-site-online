@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mockup 03 — Neo Brutalism | QuoteSystemX</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Courier New', Courier, monospace;
+      background: #000;
+      color: #fff;
+      padding: 2rem;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .back-link { display: inline-block; margin-bottom: 2rem; font-size: 0.75rem; color: #666; text-decoration: none; }
+    .back-link:hover { color: #ff0066; }
+    h1 { font-size: 3.5rem; font-weight: 900; line-height: 1; text-transform: uppercase; margin-bottom: 1rem; letter-spacing: -0.04em; }
+    .brutal-card {
+      border: 3px solid #fff;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      background: #000;
+    }
+    .brutal-card.highlight { border-color: #ff0066; }
+    .badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+      background: #ff0066;
+      color: #000;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+    .hero-text { font-size: 1rem; color: #999; max-width: 600px; line-height: 1.6; margin-bottom: 2rem; }
+    .stats { display: flex; gap: 0; margin-bottom: 1.5rem; }
+    .stat {
+      flex: 1; border: 2px solid #fff; padding: 1rem; text-align: center;
+    }
+    .stat + .stat { border-left: none; }
+    .stat-val { font-size: 1.8rem; font-weight: 900; }
+    .stat-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.1em; color: #666; margin-top: 0.3rem; }
+    .placeholder {
+      padding: 1rem;
+      text-align: center;
+      color: #444;
+      font-size: 0.8rem;
+      border: 2px dashed #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-link">← Gallery</a>
+    <div class="brutal-card highlight">
+      <span class="badge">Mockup 03</span>
+      <h1>Neo<br>Brutalism</h1>
+      <p class="hero-text">QuoteSystemX — autonomous algorithmic trading. No humans in the loop. Just deterministic, race-condition-free Go.</p>
+      <div class="stats">
+        <div class="stat"><div class="stat-val" style="color:#ff0066">99.97%</div><div class="stat-label">Uptime</div></div>
+        <div class="stat"><div class="stat-val" style="color:#00ff88">&lt;15μs</div><div class="stat-label">Latency</div></div>
+        <div class="stat"><div class="stat-val" style="color:#ff0066">1.7B</div><div class="stat-label">Quotes/Day</div></div>
+      </div>
+    </div>
+    <div class="placeholder">🚧 Full mockup coming from visual designer — hero, products, tech stack, engineering values, footer</div>
+  </div>
+</body>
+</html>

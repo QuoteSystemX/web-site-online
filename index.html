@@ -3,211 +3,124 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QuoteSystemX — Autonomous Algorithmic Trading</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <title>QuoteSystemX — Choose Your Design</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif;
+      background: #0a0a0f;
+      color: #e0e0e0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #00ff88;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+    }
+    .subtitle {
+      color: #666;
+      font-size: 0.875rem;
+      margin-bottom: 2.5rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      width: 100%;
+      max-width: 960px;
+    }
+    .card {
+      background: #12121a;
+      border: 1px solid #1e1e2a;
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .card:hover {
+      border-color: #00ff8844;
+      transform: translateY(-2px);
+    }
+    .card-number {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #00ff88;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+    .card h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.375rem;
+    }
+    .card p {
+      font-size: 0.8rem;
+      color: #888;
+      line-height: 1.5;
+    }
+    .pill {
+      display: inline-block;
+      margin-top: 0.75rem;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: #00ff8811;
+      color: #00ff88;
+      border: 1px solid #00ff8822;
+    }
+    .footer-note {
+      margin-top: 3rem;
+      font-size: 0.75rem;
+      color: #444;
+      text-align: center;
+    }
+  </style>
 </head>
 <body>
-  <nav class="navbar">
-    <div class="container">
-      <a href="index.html" class="navbar-logo">
-        <span class="logo-icon">QSX</span>
-        QuoteSystemX
-      </a>
-      <ul class="navbar-links">
-        <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="technology.html">Technology</a></li>
-        <li><a href="products.html">Products</a></li>
-        <li><a href="research.html">Research</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-      <button class="hamburger" aria-label="Toggle menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-  </nav>
-
-  <section class="hero">
-    <div class="container hero-content">
-      <h1>
-        Autonomous Trading<br>
-        <span class="highlight">Engineered for Precision</span>
-      </h1>
-      <p>
-        QuoteSystemX builds autonomous algorithmic trading systems powered by
-        reinforcement learning, lock-free concurrency, and real-time market data.
-        No humans in the loop — just deterministic, race-condition-free Go.
-      </p>
-      <div class="hero-actions">
-        <a href="products.html" class="btn btn-primary">Explore Products</a>
-        <a href="research.html" class="btn btn-secondary">Research →</a>
-      </div>
-      <div class="hero-stats-grid">
-        <div class="hero-stat">
-          <div class="hero-stat-value">99.97%</div>
-          <div class="hero-stat-label">Uptime</div>
-          <div class="stat-row"><span class="badge up">↑ 0.02%</span></div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-value">&lt;15μs</div>
-          <div class="hero-stat-label">Avg. Latency</div>
-          <div class="stat-row"><span class="badge up">↑ 2.1μs</span></div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-value">1.7B</div>
-          <div class="hero-stat-label">Quotes/Day</div>
-          <div class="stat-row"><span class="badge up">↑ 12.4%</span></div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-value">4.2</div>
-          <div class="hero-stat-label">Sharpe Ratio</div>
-          <div class="stat-row"><span class="badge neutral">● Kelly</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-tag">Technology Stack</div>
-      <h2 class="section-title">Built on Modern Infrastructure</h2>
-      <p class="section-subtitle">
-        Go 1.23+, lock-free concurrency, k3s orchestration, and ClickHouse analytics.
-        Every component is designed for zero-copy throughput and sub-millisecond decisions.
-      </p>
-      <div class="tech-stack">
-        <span class="tech-badge">Go 1.23+</span>
-        <span class="tech-badge">PostgreSQL</span>
-        <span class="tech-badge">ClickHouse</span>
-        <span class="tech-badge">k3s + Helmfile</span>
-        <span class="tech-badge">VictoriaMetrics</span>
-        <span class="tech-badge">Grafana</span>
-        <span class="tech-badge">TON / StonFi</span>
-        <span class="tech-badge">Binance API</span>
-        <span class="tech-badge">Bybit API</span>
-        <span class="tech-badge">model-ML</span>
-        <span class="tech-badge">Gorgonia</span>
-        <span class="tech-badge">WebSocket</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-tag">Products</div>
-      <h2 class="section-title">Our Platform</h2>
-      <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">
-        A distributed, fault-tolerant ecosystem of services working in concert.
-      </p>
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-icon green">RQ</div>
-          <h3>RecipientOFQuotes</h3>
-          <p>Core trading engine. Collects real-time quotes via WebSocket, calculates technical indicators (RSI, MACD, Bollinger, ATR), runs RL models, and executes trades using Kelly Criterion sizing.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon blue">WK</div>
-          <h3>RecipientOFQuotes-Worker</h3>
-          <p>Analytics and optimization layer. Genetic algorithm optimization, A/B testing of strategies, Meta Learning and Transfer Learning for continuous model improvement.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon amber">GN</div>
-          <h3>Gorgonia Service</h3>
-          <p>Neural network price prediction service. Model versioning, ClickHouse storage, REST and WebSocket APIs. Built on the Gorgonia library for Go-native deep learning.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon red">EM</div>
-          <h3>StonFi Emulator</h3>
-          <p>Full-featured, mathematically accurate emulator of the StonFi DEX on TON blockchain. Safe strategy validation without mainnet risk. Used by all researchers.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-tag">Engineering</div>
-      <h2 class="section-title">Correctness Before Cleverness</h2>
-      <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">
-        Every trading decision has financial consequence. We write deterministic,
-        race-condition-free Go — always with -race, always with regression tests.
-      </p>
-      <div class="metrics-row">
-        <div class="metric-card">
-          <div class="metric-value">100%</div>
-          <div class="metric-label">Go Standard Library</div>
-          <div class="metric-change">No unnecessary dependencies</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-value">-race</div>
-          <div class="metric-label">All Tests Pass</div>
-          <div class="metric-change">Concurrency bugs = financial bugs</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-value">Lock-Free</div>
-          <div class="metric-label">Concurrency Model</div>
-          <div class="metric-change">Mutexes are the exception</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-value">Kelly</div>
-          <div class="metric-label">Position Sizing</div>
-          <div class="metric-change">No hardcoded lot sizes</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="index.html" class="navbar-logo">
-            <span class="logo-icon">QSX</span>
-            QuoteSystemX
-          </a>
-          <p>Autonomous algorithmic trading systems. Engineering precision since 2024.</p>
-        </div>
-        <div class="footer-col">
-          <h5>Products</h5>
-          <ul>
-            <li><a href="products.html">RecipientOFQuotes</a></li>
-            <li><a href="products.html">Worker</a></li>
-            <li><a href="products.html">Gorgonia</a></li>
-            <li><a href="products.html">Emulator</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h5>Company</h5>
-          <ul>
-            <li><a href="about.html">About</a></li>
-            <li><a href="technology.html">Technology</a></li>
-            <li><a href="research.html">Research</a></li>
-            <li><a href="contact.html">Careers</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h5>Connect</h5>
-          <ul>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="https://github.com/QuoteSystemX" target="_blank">GitHub</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>&copy; 2026 QuoteSystemX. All rights reserved.</span>
-        <div class="footer-social">
-          <a href="https://github.com/QuoteSystemX" target="_blank">GitHub</a>
-          <a href="mailto:contact@quotesystemx.io">Email</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script src="js/script.js"></script>
+  <h1>QuoteSystemX</h1>
+  <p class="subtitle">Choose a design direction</p>
+  <div class="grid">
+    <a href="mockup-01.html" class="card">
+      <div class="card-number">Mockup 01</div>
+      <h2>Dark Terminal</h2>
+      <p>Green-on-black terminal aesthetic with monospace typography and minimal chrome.</p>
+      <span class="pill">Current</span>
+    </a>
+    <a href="mockup-02.html" class="card">
+      <div class="card-number">Mockup 02</div>
+      <h2>Glassmorphism</h2>
+      <p>Frosted glass panels, blur backdrops, subtle gradients, and soft glow accents.</p>
+    </a>
+    <a href="mockup-03.html" class="card">
+      <div class="card-number">Mockup 03</div>
+      <h2>Neo Brutalism</h2>
+      <p>Bold black-and-white with neon accent colors, oversized typography, raw grid.</p>
+    </a>
+    <a href="mockup-04.html" class="card">
+      <div class="card-number">Mockup 04</div>
+      <h2>Light Corporate</h2>
+      <p>Clean white background, blue primary, data-heavy dashboard layout, charts-first.</p>
+    </a>
+    <a href="mockup-05.html" class="card">
+      <div class="card-number">Mockup 05</div>
+      <h2>Cyberpunk</h2>
+      <p>High-contrast purple/cyan/neon-pink, glitch effects, scan-line overlays, grid backgrounds.</p>
+    </a>
+    <a href="mockup-06.html" class="card">
+      <div class="card-number">Mockup 06</div>
+      <h2>Minimal Light</h2>
+      <p>Light grey background, ample whitespace, thin fonts, subtle shadows, data cards.</p>
+    </a>
+  </div>
+  <div class="footer-note">Select a direction above to preview. Once chosen, the winning design will be applied across all pages.</div>
 </body>
 </html>

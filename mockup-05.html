@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mockup 05 — Cyberpunk | QuoteSystemX</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Courier New', monospace;
+      background: #0a0015;
+      color: #e0e0ff;
+      padding: 2rem;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image:
+        linear-gradient(rgba(100, 0, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(100, 0, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .container { max-width: 960px; margin: 0 auto; position: relative; z-index: 1; }
+    .back-link { display: inline-block; margin-bottom: 2rem; font-size: 0.75rem; color: #666; text-decoration: none; }
+    .back-link:hover { color: #ff00ff; text-shadow: 0 0 8px #ff00ff; }
+    h1 { font-size: 2.8rem; font-weight: 900; margin-bottom: 1rem; text-transform: uppercase; }
+    h1 span:nth-child(1) { color: #ff00ff; text-shadow: 0 0 20px #ff00ff88; }
+    h1 span:nth-child(2) { color: #00ffff; text-shadow: 0 0 20px #00ffff88; }
+    .cyber-card {
+      border: 1px solid #ff00ff33;
+      background: linear-gradient(135deg, #0a0020 0%, #150030 100%);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .cyber-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #ff00ff, #00ffff, transparent);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.6rem;
+      padding: 0.25rem 0.5rem;
+      background: #ff00ff22;
+      border: 1px solid #ff00ff44;
+      color: #ff00ff;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+    .hero-text { color: #8888aa; font-size: 0.9rem; line-height: 1.7; margin: 1rem 0; }
+    .stats { display: flex; gap: 1rem; margin-top: 1.5rem; }
+    .stat { flex: 1; border: 1px solid #00ffff33; padding: 1rem; text-align: center; }
+    .stat-val { font-size: 1.3rem; font-weight: 700; text-shadow: 0 0 10px currentColor; }
+    .stat-label { font-size: 0.6rem; color: #666; text-transform: uppercase; letter-spacing: 0.1em; }
+    .placeholder { text-align: center; color: #555; font-size: 0.8rem; padding: 2rem; border: 1px dashed #ff00ff33; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-link">← Gallery</a>
+    <div class="cyber-card">
+      <span class="badge">Mockup 05</span>
+      <h1><span>CYBER</span> <span>PUNK</span></h1>
+      <p class="hero-text">QuoteSystemX — autonomous trading systems. Reinforcement learning. Lock-free Go. Real-time market data. No humans in the loop.</p>
+      <div class="stats">
+        <div class="stat"><div class="stat-val" style="color:#ff00ff">99.97%</div><div class="stat-label">Uptime</div></div>
+        <div class="stat"><div class="stat-val" style="color:#00ffff">&lt;15μs</div><div class="stat-label">Latency</div></div>
+        <div class="stat"><div class="stat-val" style="color:#ff00ff">1.7B</div><div class="stat-label">Quotes/Day</div></div>
+      </div>
+    </div>
+    <div class="placeholder">🚧 Full mockup coming — products, tech stack, engineering values, footer with glitch effects</div>
+  </div>
+</body>
+</html>
