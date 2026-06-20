@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — QuoteSystemX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-logo">
+        <span class="logo-icon">QSX</span>
+        QuoteSystemX
+      </a>
+      <ul class="navbar-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="blog.html" class="active">Blog</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>Blog</h1>
+      <div class="accent-line"></div>
+      <p>Engineering insights, research deep dives, and company updates from the team building autonomous trading systems.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-tag">Featured</div>
+      <h2 class="section-title">Latest from QuoteSystemX</h2>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">
+        Technical deep dives on lock-free concurrency, reinforcement learning, and production trading infrastructure.
+      </p>
+      <div class="grid-2" style="margin-bottom: var(--spacing-2xl);">
+        <div class="card" style="border-color: var(--border-accent);">
+          <div class="card-icon green">LF</div>
+          <h3>Lock-Free Concurrency in Go: Lessons from Production</h3>
+          <p style="margin-bottom: var(--spacing-md);">How we eliminated mutex contention in our quote processing pipeline, achieving sub-15 microsecond latency while processing 1.7 billion quotes per day. A deep dive into xsync.MapOf, lock-free queues, and cache-line optimization.</p>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: var(--spacing-md); padding-top: var(--spacing-md); border-top: 1px solid var(--border);">
+            <span style="font-size: 0.75rem; color: var(--text-tertiary); font-family: var(--font-mono);">June 15, 2026 · 12 min read</span>
+            <a href="#" style="font-size: 0.875rem; font-weight: 600;">Read →</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon blue">DQ</div>
+          <h3>Deep Q-Networks for Crypto Trading: A Practical Guide</h3>
+          <p style="margin-bottom: var(--spacing-md);">From state representation to reward shaping — how we built a production RL trading agent using Double DQN with prioritized experience replay. Includes ablation studies and live trading results.</p>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: var(--spacing-md); padding-top: var(--spacing-md); border-top: 1px solid var(--border);">
+            <span style="font-size: 0.75rem; color: var(--text-tertiary); font-family: var(--font-mono);">June 8, 2026 · 18 min read</span>
+            <a href="#" style="font-size: 0.875rem; font-weight: 600;">Read →</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon amber">KC</div>
+          <h3>Kelly Criterion in Practice: Position Sizing at Scale</h3>
+          <p style="margin-bottom: var(--spacing-md);">Mathematical foundations and practical implementation of optimal position sizing. How we compute dynamic Kelly fractions across multiple correlated instruments with volatility regime detection.</p>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: var(--spacing-md); padding-top: var(--spacing-md); border-top: 1px solid var(--border);">
+            <span style="font-size: 0.75rem; color: var(--text-tertiary); font-family: var(--font-mono);">June 1, 2026 · 10 min read</span>
+            <a href="#" style="font-size: 0.875rem; font-weight: 600;">Read →</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon red">EM</div>
+          <h3>Building a DEX Emulator: Simulating StonFi on TON</h3>
+          <p style="margin-bottom: var(--spacing-md);">Architecture and implementation of our mathematically accurate StonFi DEX emulator. Order book simulation, slippage modeling, and how the emulator prevents costly production mistakes.</p>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: var(--spacing-md); padding-top: var(--spacing-md); border-top: 1px solid var(--border);">
+            <span style="font-size: 0.75rem; color: var(--text-tertiary); font-family: var(--font-mono);">May 25, 2026 · 14 min read</span>
+            <a href="#" style="font-size: 0.875rem; font-weight: 600;">Read →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-tag">All Posts</div>
+      <h2 class="section-title">Archive</h2>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">Browse our complete catalog of engineering and research articles.</p>
+      <div style="display: flex; flex-direction: column; gap: var(--spacing-lg);">
+        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--spacing-lg); display: flex; gap: var(--spacing-xl); align-items: center;">
+          <span style="font-size: 0.75rem; color: var(--text-tertiary); font-family: var(--font-mono); white-space: nowrap;">May 18, 2026</span>
+          <div style="flex: 1;">
+            <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 4px;">Zero-Allocation Go: Writing GC-Friendly Trading Systems</h3>
+            <p style="font-size: 0.875rem; color: var(--text-secondary);">Object pooling, stack allocation, and avoiding allocations in hot paths. How we reduced GC pause time to under 100μs.</p>
+          </div>
+          <a href="#" style="font-size: 0.875rem; font-weight: 600; white-space: nowrap;">Read →</a>
+        </div>
+        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--spacing-lg); display: flex; gap: var(--spacing-xl); align-items: center;">
+          <span style="font-size: 0.75rem; color: var(--text-tertiary); font-family: var(--font-mono); white-space: nowrap;">May 11, 2026</span>
+          <div style="flex: 1;">
+            <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 4px;">Multi-Agent RL for Cross-Exchange Arbitrage</h3>
+            <p style="font-size: 0.875rem; color: var(--text-secondary);">Centralized critic, decentralized execution architecture. How multiple RL agents coordinate across Binance, Bybit, and StonFi.</p>
+          </div>
+          <a href="#" style="font-size: 0.875rem; font-weight: 600; white-space: nowrap;">Read →</a>
+        </div>
+        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--spacing-lg); display: flex; gap: var(--spacing-xl); align-items: center;">
+          <span style="font-size: 0.75rem; color: var(--text-tertiary); font-family: var(--font-mono); white-space: nowrap;">May 4, 2026</span>
+          <div style="flex: 1;">
+            <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 4px;">Observability at Scale: VictoriaMetrics and Grafana in Production</h3>
+            <p style="font-size: 0.875rem; color: var(--text-secondary);">Our observability stack: metrics, structured logging, distributed tracing, and SLO-based alerting for trading infrastructure.</p>
+          </div>
+          <a href="#" style="font-size: 0.875rem; font-weight: 600; white-space: nowrap;">Read →</a>
+        </div>
+        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--spacing-lg); display: flex; gap: var(--spacing-xl); align-items: center;">
+          <span style="font-size: 0.75rem; color: var(--text-tertiary); font-family: var(--font-mono); white-space: nowrap;">April 27, 2026</span>
+          <div style="flex: 1;">
+            <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 4px;">Adaptive Caching: When LRU Isn't Enough</h3>
+            <p style="font-size: 0.875rem; color: var(--text-secondary);">Why we implemented ARC (Adaptive Replacement Cache) with lock-free reads for market data replay and indicator calculations.</p>
+          </div>
+          <a href="#" style="font-size: 0.875rem; font-weight: 600; white-space: nowrap;">Read →</a>
+        </div>
+        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--spacing-lg); display: flex; gap: var(--spacing-xl); align-items: center;">
+          <span style="font-size: 0.75rem; color: var(--text-tertiary); font-family: var(--font-mono); white-space: nowrap;">April 20, 2026</span>
+          <div style="flex: 1;">
+            <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 4px;">Automating Strategy Discovery with Genetic Algorithms</h3>
+            <p style="font-size: 0.875rem; color: var(--text-secondary);">How our Worker service evolves trading strategies through crossover, mutation, and selection — entirely without human input.</p>
+          </div>
+          <a href="#" style="font-size: 0.875rem; font-weight: 600; white-space: nowrap;">Read →</a>
+        </div>
+        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--spacing-lg); display: flex; gap: var(--spacing-xl); align-items: center;">
+          <span style="font-size: 0.75rem; color: var(--text-tertiary); font-family: var(--font-mono); white-space: nowrap;">April 13, 2026</span>
+          <div style="flex: 1;">
+            <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 4px;">Engineering Autonomous Agents: Our Development Philosophy</h3>
+            <p style="font-size: 0.875rem; color: var(--text-secondary);">How we built an AI development team that manages its own credentials, writes its own code, and deploys to production autonomously.</p>
+          </div>
+          <a href="#" style="font-size: 0.875rem; font-weight: 600; white-space: nowrap;">Read →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-tag">Subscribe</div>
+      <h2 class="section-title">Stay Updated</h2>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-xl);">
+        Get the latest engineering insights delivered to your inbox. No spam — just deep technical content from the team.
+      </p>
+      <div style="max-width: 480px;">
+        <div style="display: flex; gap: var(--spacing-sm);">
+          <input type="email" placeholder="you@example.com" style="flex: 1; padding: 12px 16px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text-primary); font-family: var(--font-sans); font-size: 0.9375rem; outline: none;">
+          <button class="btn btn-primary" onclick="alert('Subscription feature coming soon. Stay tuned!')">Subscribe</button>
+        </div>
+        <p style="font-size: 0.75rem; color: var(--text-tertiary); margin-top: var(--spacing-sm);">We respect your privacy. Unsubscribe at any time.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-logo">
+            <span class="logo-icon">QSX</span>
+            QuoteSystemX
+          </a>
+          <p>Autonomous algorithmic trading systems. Engineering precision since 2024.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Products</h5>
+          <ul>
+            <li><a href="products.html">RecipientOFQuotes</a></li>
+            <li><a href="products.html">Worker</a></li>
+            <li><a href="products.html">Gorgonia</a></li>
+            <li><a href="products.html">Emulator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="technology.html">Technology</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="careers.html">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Connect</h5>
+          <ul>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://github.com/QuoteSystemX" target="_blank">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 QuoteSystemX. All rights reserved.</span>
+        <div class="footer-social">
+          <a href="https://github.com/QuoteSystemX" target="_blank">GitHub</a>
+          <a href="mailto:contact@quotesystemx.io">Email</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

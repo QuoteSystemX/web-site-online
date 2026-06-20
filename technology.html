@@ -22,6 +22,8 @@
         <li><a href="technology.html" class="active">Technology</a></li>
         <li><a href="products.html">Products</a></li>
         <li><a href="research.html">Research</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="careers.html">Careers</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
       <button class="hamburger" aria-label="Toggle menu">
@@ -136,6 +138,48 @@
 
   <section class="section">
     <div class="container">
+      <div class="section-tag">Security</div>
+      <h2 class="section-title">Security-by-Default</h2>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">
+        Financial infrastructure requires zero trust. Every layer is hardened by design, from kernel to application.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon red">🔐</div>
+          <h3>Zero-Trust Network</h3>
+          <p>All inter-service communication uses mutual TLS (mTLS). No service trusts the network. Secrets are rotated automatically via Vault integration with short-lived certificates.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon amber">🛡️</div>
+          <h3>Circuit Breakers</h3>
+          <p>Every trading path has redundant circuit breakers. Kelly deviation, latency spikes, and connectivity loss trigger automatic position unwind. No single point of failure.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon green">📝</div>
+          <h3>Audit Trail</h3>
+          <p>Every order, trade, and parameter change is logged immutably. Full forensic trace from signal generation to execution. ClickHouse-backed storage with 12-month retention.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon blue">🔍</div>
+          <h3>Dependency Scanning</h3>
+          <p>Automated vulnerability scanning in CI/CD pipeline. All Go dependencies are pinned and verified by checksum. No unapproved external packages reach production.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon green">⚙️</div>
+          <h3>Input Validation</h3>
+          <p>All exchange API inputs are schema-validated, rate-limited, and sanitized. Market data is checksum-verified. Malformed packets are logged and discarded.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon amber">🔑</div>
+          <h3>Key Management</h3>
+          <p>Exchange API keys are encrypted at rest and in transit. Hardware security module (HSM) integration for critical key operations. Keys are never logged or exposed in config.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
       <div class="section-tag">Infrastructure</div>
       <h2 class="section-title">Cloud-Native Deployment</h2>
       <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">
@@ -201,6 +245,8 @@
             <li><a href="about.html">About</a></li>
             <li><a href="technology.html">Technology</a></li>
             <li><a href="research.html">Research</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="careers.html">Careers</a></li>
           </ul>
         </div>
         <div class="footer-col">
