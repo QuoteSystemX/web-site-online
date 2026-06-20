@@ -22,6 +22,8 @@
         <li><a href="technology.html">Technology</a></li>
         <li><a href="products.html">Products</a></li>
         <li><a href="research.html">Research</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="careers.html">Careers</a></li>
         <li><a href="contact.html" class="active">Contact</a></li>
       </ul>
       <button class="hamburger" aria-label="Toggle menu">
@@ -92,6 +94,40 @@
     </div>
   </section>
 
+  <section class="section">
+    <div class="container">
+      <div class="section-tag">FAQ</div>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">Quick answers to common questions about QuoteSystemX.</p>
+      <div style="display: flex; flex-direction: column; gap: var(--spacing-md); max-width: 800px;">
+        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--spacing-lg);">
+          <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: var(--spacing-sm);">What is QuoteSystemX?</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.7;">We build autonomous systems for algorithmic cryptocurrency trading. Our platform processes real-time quotes from multiple exchanges, makes trading decisions using reinforcement learning agents, and executes orders — all without human intervention.</p>
+        </div>
+        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--spacing-lg);">
+          <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: var(--spacing-sm);">Do you offer a white-label solution?</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.7;">Yes. We partner with select DeFi protocols, market makers, and institutional investors to deploy customized trading infrastructure. Contact us to discuss your requirements.</p>
+        </div>
+        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--spacing-lg);">
+          <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: var(--spacing-sm);">What exchanges do you support?</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.7;">We currently support Binance, Bybit, and StonFi (TON blockchain). Our architecture is exchange-agnostic — adding a new exchange requires implementing the connector interface, typically 2-3 days of engineering.</p>
+        </div>
+        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--spacing-lg);">
+          <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: var(--spacing-sm);">How do you ensure strategy safety?</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.7;">Every strategy is validated in our StonFi Emulator — a mathematically accurate full DEX simulation — before any production deployment. Kelly Criterion governs all position sizing. Circuit breakers trigger on any anomaly.</p>
+        </div>
+        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--spacing-lg);">
+          <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: var(--spacing-sm);">Is QuoteSystemX hiring?</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.7;">Yes. We're hiring across engineering, research, and infrastructure. Remote-first, async communication, competitive compensation. See our <a href="careers.html">Careers page</a> for open positions.</p>
+        </div>
+        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--spacing-lg);">
+          <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: var(--spacing-sm);">What tech stack do you use?</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.7;">Go 1.23+ for all production code. PostgreSQL for state, ClickHouse for analytics, k3s + Helmfile for orchestration, VictoriaMetrics + Grafana for observability. Our internal model-ML library handles all ML workloads in pure Go.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
@@ -117,6 +153,8 @@
             <li><a href="about.html">About</a></li>
             <li><a href="technology.html">Technology</a></li>
             <li><a href="research.html">Research</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="careers.html">Careers</a></li>
           </ul>
         </div>
         <div class="footer-col">
