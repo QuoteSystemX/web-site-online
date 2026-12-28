@@ -108,25 +108,56 @@
   <section class="section">
     <div class="container">
       <div class="section-tag">Machine Learning</div>
-      <h2 class="section-title">Reinforcement Learning Stack</h2>
+      <h2 class="section-title" id="model-ml">model-ML Library</h2>
       <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">
-        model-ML is our internal Go library for reinforcement learning, without a Python bridge. <a href="products.html#model-ml">See all it can do</a>.
+        Our internal Go library for reinforcement learning, without a Python bridge. This is what the library can do; our services use a part of it.
       </p>
       <div class="grid-3">
         <div class="card">
-          <div class="card-icon green">DQN</div>
-          <h3>Deep Q-Networks</h3>
-          <p>DQN, Double, Dueling, Rainbow and Bootstrapped DQN, with target networks and prioritised experience replay.</p>
+          <div class="card-icon green">RL</div>
+          <h3>Reinforcement Learning Models</h3>
+          <p>Tabular Q-learning, DQN, Double, Dueling, Rainbow (C51, n-step returns, noisy layers), Bootstrapped DQN, recurrent DRQN, A2C, A3C, PPO with KL, LSTM and CNN variants, discrete SAC with automatic temperature, and TD3.</p>
         </div>
         <div class="card">
-          <div class="card-icon blue">GR</div>
+          <div class="card-icon blue">TL</div>
+          <h3>Learning Methods</h3>
+          <p>Prioritised experience replay, GAE, Reptile meta-learning and transfer of weights for DQN, Double and Dueling DQN, algorithm selection by a bandit (ESBAS), curriculum learning, masked autoencoder pre-training, distillation of a policy into a small network, federated averaging of networks, and a reward net of fees and gas.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon amber">NN</div>
+          <h3>Neural Networks</h3>
+          <p>LSTM, convolutions, GAN and WGAN-GP, StyleGAN, CycleGAN; Adam, RMSProp, ADADELTA and SGD; Xavier, He and orthogonal initialisation; pruning, dropout, L1, L2 and group lasso.</p>
+          <p style="margin-top: var(--spacing-md);"><strong>In development:</strong> Transformer, Vision Transformer and GNN run inference but do not train yet; mixed precision rounds the numbers but does not save memory or time yet.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon green">HP</div>
+          <h3>Automatic Search</h3>
+          <p>Random and grid search, successive halving, Hyperband, Bayesian optimisation with Gaussian processes, evolutionary search, and a search for the hidden layers of DQN, Double, Dueling and Rainbow.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon blue">EX</div>
+          <h3>Explainable Decisions</h3>
+          <p>Shapley values, layer-wise relevance propagation (LRP), integrated gradients and permutation importance.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon amber">LF</div>
+          <h3>Concurrency</h3>
+          <p>Lock-free SPSC, MPMC and UMPSC queues, ring buffers, read-copy-update state, a worker pool, a rate limiter with priorities, and load tuning by a PID controller.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon green">DB</div>
+          <h3>Data and Storage</h3>
+          <p>An LRU cache with a time to live, memory-mapped buffers, gzip, zstd and lz4 compression, AES-GCM encryption, data prefetching, and exact decimal arithmetic.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon blue">IO</div>
+          <h3>Integration and Observability</h3>
+          <p>Export to ONNX, distributed training through a parameter server over gRPC, plugins, OpenTelemetry, a diagnostic web page of running models, and an order book simulator.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon amber">GA</div>
           <h3>Genetic Optimization</h3>
-          <p>The worker breeds model settings by crossover and mutation and scores each candidate by a replay of stored quotes.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon amber">ML</div>
-          <h3>Meta Learning</h3>
-          <p>Reptile meta-training and transfer of weights for DQN models.</p>
+          <p>Outside the library: our Worker breeds model settings by crossover and mutation and scores each candidate by a replay of stored quotes.</p>
         </div>
       </div>
     </div>
