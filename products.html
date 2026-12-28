@@ -22,6 +22,7 @@
         <li><a href="technology.html">Technology</a></li>
         <li><a href="products.html" class="active">Products</a></li>
         <li><a href="research.html">Research</a></li>
+        <li><a href="forgejo-runner-operator.html">Open Source</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
       <button class="hamburger" aria-label="Toggle menu">
@@ -36,7 +37,7 @@
     <div class="container">
       <h1>Products</h1>
       <div class="accent-line"></div>
-      <p>A distributed, fault-tolerant ecosystem of services. Each component is independently deployable, observable, and replaceable.</p>
+      <p>The parts of our trading platform, all in active development, and the infrastructure tool we publish as open source.</p>
     </div>
   </section>
 
@@ -45,84 +46,82 @@
       <div class="section-tag">Core Engine</div>
       <h2 class="section-title">RecipientOFQuotes</h2>
       <p class="section-subtitle" style="margin-bottom: var(--spacing-xl);">
-        The heart of our trading platform. Real-time quote collection, technical analysis, RL inference, and order execution.
+        The trading application: quotes, technical analysis, model decisions and order execution on STON.fi.
       </p>
       <div class="product-card" style="margin-bottom: var(--spacing-2xl);">
         <div class="product-name">RecipientOFQuotes</div>
         <div class="product-desc">
-          Collects real-time market quotes via WebSocket from Binance, Bybit, and StonFi.
-          Calculates technical indicators (RSI, MACD, Bollinger Bands, ATR) in zero-copy pipelines.
-          Runs RL models to generate forecasts and executes trades using Kelly Criterion position sizing.
-          All without human intervention.
+          Collects real-time quotes from STON.fi through Omniston over WebSocket. Calculates technical
+          indicators (RSI, MACD, Bollinger Bands, ATR) and runs a reinforcement learning model for each
+          trading pair. Positions are sized by the Kelly criterion. A model starts with paper trading
+          and is tested on our STON.fi emulator.
         </div>
         <div class="product-meta">
-          <span class="product-tag">Go 1.23+</span>
+          <span class="product-tag">Go 1.26+</span>
           <span class="product-tag">WebSocket</span>
           <span class="product-tag">Kelly Criterion</span>
-          <span class="product-tag">RL Inference</span>
-          <span class="product-tag">Real-time</span>
+          <span class="product-tag">Reinforcement Learning</span>
+          <span class="product-tag">TON</span>
         </div>
       </div>
 
-      <div class="section-tag" style="margin-top: var(--spacing-2xl);">Analytics</div>
+      <div class="section-tag" style="margin-top: var(--spacing-2xl);">Optimization</div>
       <h2 class="section-title">RecipientOFQuotes-Worker</h2>
       <p class="section-subtitle" style="margin-bottom: var(--spacing-xl);">
-        Off-chain optimization and analytics. Genetic algorithms, strategy A/B testing, and model training.
+        Long-running background work that should not get in the way of trading.
       </p>
       <div class="product-card" style="margin-bottom: var(--spacing-2xl);">
         <div class="product-name">Worker</div>
         <div class="product-desc">
-          Runs genetic algorithm optimization to continuously tune strategy parameters. A/B testing of
-          competing strategies in production shadow mode. Meta Learning and Transfer Learning cycles
-          to adapt models across market regimes. All analytics stored in ClickHouse for historical analysis.
+          Replays stored quotes to find better settings for the trading model: a genetic search on the older
+          part of the history, then a check of the best candidates against the current settings on newer
+          days. It also takes care of ClickHouse backups and quote retention.
         </div>
         <div class="product-meta">
           <span class="product-tag">Genetic Algorithm</span>
-          <span class="product-tag">A/B Testing</span>
-          <span class="product-tag">Meta Learning</span>
+          <span class="product-tag">Replay</span>
+          <span class="product-tag">RabbitMQ</span>
           <span class="product-tag">ClickHouse</span>
         </div>
       </div>
 
       <div class="section-tag" style="margin-top: var(--spacing-2xl);">Prediction</div>
-      <h2 class="section-title">Gorgonia Service</h2>
+      <h2 class="section-title">RecipientOFQuotes-Gorgonia</h2>
       <p class="section-subtitle" style="margin-bottom: var(--spacing-xl);">
-        Neural network price prediction. Go-native deep learning without Python bridges.
+        Forecasting with neural networks, in Go, without a Python bridge.
       </p>
       <div class="product-card" style="margin-bottom: var(--spacing-2xl);">
-        <div class="product-name">Gorgonia Neural Service</div>
+        <div class="product-name">Forecasting Service</div>
         <div class="product-desc">
-          Neural network price prediction service built on the Gorgonia library. Model versioning with
-          ClickHouse-backed storage. REST and WebSocket APIs for inference. GPU-aware memory management
-          for batch prediction. Models are versioned, monitored, and automatically rolled back on degradation.
+          Trains neural networks of our model-ML library on market data and answers buy, sell or hold for a
+          pair. A version is served only if it beats simple baselines on data it has not seen. Versions go
+          live by canary or blue-green deployment, and prediction errors are watched for drift.
         </div>
         <div class="product-meta">
-          <span class="product-tag">Gorgonia</span>
-          <span class="product-tag">Deep Learning</span>
+          <span class="product-tag">Neural Networks</span>
           <span class="product-tag">REST API</span>
           <span class="product-tag">WebSocket</span>
-          <span class="product-tag">GPU</span>
+          <span class="product-tag">Canary Deployments</span>
         </div>
       </div>
 
       <div class="section-tag" style="margin-top: var(--spacing-2xl);">Simulation</div>
-      <h2 class="section-title">StonFi Emulator</h2>
+      <h2 class="section-title">STON.fi Emulator</h2>
       <p class="section-subtitle" style="margin-bottom: var(--spacing-xl);">
-        Safe strategy validation. Full TON blockchain simulation without mainnet risk.
+        Testing against an imitation of the exchange, without mainnet risk.
       </p>
       <div class="product-card">
-        <div class="product-name">StonFi Emulator</div>
+        <div class="product-name">STON.fi Emulator</div>
         <div class="product-desc">
-          A full-featured, mathematically accurate emulator of the StonFi DEX on the TON blockchain.
-          Used by agents and researchers for safe strategy testing before production deployment.
-          Simulates order book dynamics, slippage, fee structures, and network latency.
-          Every strategy passes through the emulator before touching real capital.
+          Imitates the STON.fi exchange for the trading application: the STON.fi REST API, Omniston quotes and
+          swaps, and TON Center. Contract code runs in a TVM, so gas and fees are computed, not guessed.
+          Virtual traders can move the market, and network faults can be injected.
         </div>
         <div class="product-meta">
           <span class="product-tag">TON</span>
-          <span class="product-tag">StonFi</span>
+          <span class="product-tag">STON.fi</span>
           <span class="product-tag">DEX Simulation</span>
-          <span class="product-tag">Strategy Validation</span>
+          <span class="product-tag">Omniston</span>
         </div>
       </div>
     </div>
@@ -133,24 +132,48 @@
       <div class="section-tag">Shared Infrastructure</div>
       <h2 class="section-title">model-ML Library</h2>
       <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">
-        The internal Go library that powers every ML component. Shared code, not duplicated effort.
+        Our internal Go library of reinforcement learning models and the infrastructure they run on.
       </p>
       <div class="grid-3">
         <div class="card">
           <div class="card-icon green">LF</div>
           <h3>Lock-Free Queues</h3>
-          <p>SPSC and MPMC queue implementations with zero-allocation hot paths. Backbone of all inter-goroutine communication.</p>
+          <p>Queues between goroutines: single producer to single consumer (SPSC) and many to many (MPMC).</p>
         </div>
         <div class="card">
           <div class="card-icon blue">CA</div>
-          <h3>Adaptive Caching</h3>
-          <p>LRU, LFU, and ARC with lock-free reads. Self-tuning based on access patterns. Critical for market data replay.</p>
+          <h3>Caching</h3>
+          <p>An LRU cache with a time to live, a manager for several caches, and their telemetry.</p>
         </div>
         <div class="card">
-          <div class="card-icon amber">DQ</div>
-          <h3>Q-Learning</h3>
-          <p>Deep Q-Networks with experience replay, target networks, and double Q-learning. GPU-aware memory management.</p>
+          <div class="card-icon amber">RL</div>
+          <h3>Models</h3>
+          <p>The DQN family with experience replay, and policy models such as A2C, PPO, SAC and TD3.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-tag">Open Source</div>
+      <h2 class="section-title">Forgejo Runner Operator</h2>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-xl);">
+        CI runners for Forgejo Actions on Kubernetes.
+      </p>
+      <div class="product-card">
+        <div class="product-name">forgejo-runner-operator</div>
+        <div class="product-desc">
+          Starts one short-lived runner pod per waiting job and none when the queue is empty. Runs jobs with
+          Docker-in-Docker or without privileged containers. Early development: trial versions only.
+        </div>
+        <div class="product-meta" style="margin-bottom: var(--spacing-lg);">
+          <span class="product-tag">Kubernetes</span>
+          <span class="product-tag">Forgejo Actions</span>
+          <span class="product-tag">Helm</span>
+          <span class="product-tag">Apache 2.0</span>
+        </div>
+        <a href="forgejo-runner-operator.html" class="btn btn-secondary">Read more</a>
       </div>
     </div>
   </section>
@@ -172,6 +195,7 @@
             <li><a href="products.html">Worker</a></li>
             <li><a href="products.html">Gorgonia</a></li>
             <li><a href="products.html">Emulator</a></li>
+            <li><a href="forgejo-runner-operator.html">Forgejo Runner Operator</a></li>
           </ul>
         </div>
         <div class="footer-col">

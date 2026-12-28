@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forgejo Runner Operator — QuoteSystemX</title>
+  <meta name="description" content="Kubernetes operator for Forgejo Actions: ephemeral runners that scale with the job queue, one fresh pod per job. Open source, Apache 2.0.">
+  <link rel="canonical" href="https://quotesystemx.online/forgejo-runner-operator">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Forgejo Runner Operator">
+  <meta property="og:description" content="Ephemeral Forgejo Actions runners on Kubernetes, one fresh pod per job.">
+  <meta property="og:url" content="https://quotesystemx.online/forgejo-runner-operator">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-logo">
+        <span class="logo-icon">QSX</span>
+        QuoteSystemX
+      </a>
+      <ul class="navbar-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="forgejo-runner-operator.html" class="active">Open Source</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>Forgejo Runner Operator</h1>
+      <div class="accent-line"></div>
+      <p>A Kubernetes operator that runs Forgejo Actions jobs in ephemeral pods, one fresh pod per job. Inspired by GitHub's Actions Runner Controller (ARC).</p>
+      <div class="hero-actions" style="justify-content: center; margin-top: var(--spacing-xl);">
+        <a href="https://github.com/QuoteSystemX/forgejo-runner-operator" target="_blank" class="btn btn-primary">View on GitHub</a>
+        <a href="https://github.com/QuoteSystemX/forgejo-runner-operator/blob/main/docs/index.md" target="_blank" class="btn btn-secondary">Documentation</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card" style="border-color: var(--amber);">
+        <h3>Status: early development</h3>
+        <p>There are only trial versions so far, and no stable release. The API is <code>v1alpha1</code> and may still change. Tested with Forgejo 15 and 17.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-tag">Features</div>
+      <h2 class="section-title">What It Does</h2>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">
+        You describe a set of runners, and the operator keeps as many of them as the queue needs.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon green">0→N</div>
+          <h3>Scales with the Queue</h3>
+          <p>One runner per waiting job, up to your maximum, and none when there is nothing to do. A few can be kept warm.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon blue">1:1</div>
+          <h3>A Fresh Pod per Job</h3>
+          <p>Each runner gets its own short-lived registration and is deleted after its job.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon amber">DinD</div>
+          <h3>With or without Docker</h3>
+          <p>Every job can have its own Docker daemon, or run right in the pod without privileged containers.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon green">⇄</div>
+          <h3>Shared Cache</h3>
+          <p>An optional cache server for each set makes <code>actions/cache</code> work across pods.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon blue">∗</div>
+          <h3>Any Scope</h3>
+          <p>A set serves one repository, a user, an organization or the whole Forgejo instance.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon amber">∿</div>
+          <h3>Metrics</h3>
+          <p>Prometheus metrics, example alerts and a ready Grafana dashboard.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-tag">Install</div>
+      <h2 class="section-title">Try It with Helm</h2>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-xl);">
+        Requires Forgejo 15.0 or newer and Kubernetes 1.29 or newer. Take a trial version from the
+        <a href="https://github.com/QuoteSystemX/forgejo-runner-operator/tags" target="_blank">tags</a>, without the leading <code>v</code>; only those with <code>-rc</code> have a published package.
+      </p>
+      <pre class="code-block" tabindex="0"><span class="comment"># the operator</span>
+helm install forgejo-runner-operator \
+  oci://ghcr.io/quotesystemx/forgejo-runner-operator \
+  --version X.Y.Z-rc.N \
+  --namespace forgejo-runner-operator --create-namespace
+
+<span class="comment"># a set of runners for an organization</span>
+kubectl create namespace forgejo-runners
+kubectl -n forgejo-runners create secret generic forgejo-token \
+  --from-literal=token=&lt;token&gt;
+
+helm install linux \
+  oci://ghcr.io/quotesystemx/forgejo-runner-scale-set \
+  --version X.Y.Z-rc.N \
+  --namespace forgejo-runners \
+  --set forgejo.url=https://code.example.com \
+  --set forgejo.scope.kind=Organization,forgejo.scope.owner=my-org \
+  --set 'labels={linux:host}'</pre>
+      <p class="section-subtitle" style="margin-top: var(--spacing-lg);">
+        Jobs with <code>runs-on: linux</code> now run in the cluster. The token must belong to an owner of the organization and have the
+        <code>write:organization</code> permission: see <a href="https://github.com/QuoteSystemX/forgejo-runner-operator/blob/main/docs/getting-started.md" target="_blank">Getting started</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="two-col-layout">
+        <div>
+          <div class="section-tag">Origin</div>
+          <h2 class="section-title">Where It Comes From</h2>
+          <p style="color: var(--text-secondary); line-height: 1.8;">
+            The project started as a copy of
+            <a href="https://github.com/duchaineo1/forgejo-runner-operator" target="_blank">duchaineo1/forgejo-runner-operator</a>
+            v0.4.1. QuoteSystemX develops it on its own, under the same Apache 2.0 license. Its resources are in a
+            different API group, so those of the original have to be created anew.
+          </p>
+        </div>
+        <div>
+          <h3 style="margin-bottom: var(--spacing-md); font-size: 1.25rem;">What We Added</h3>
+          <ul class="feature-list">
+            <li>The pod of a cancelled job is stopped</li>
+            <li>A job whose runner failed before the start gets a new one after about a minute</li>
+            <li>Repositories share the runners fairly</li>
+            <li>Images made for ARC work as they are</li>
+            <li>A Helm chart for sets of runners</li>
+          </ul>
+          <p style="margin-top: var(--spacing-md);"><a href="https://github.com/QuoteSystemX/forgejo-runner-operator#readme" target="_blank">Read more in the README</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-logo">
+            <span class="logo-icon">QSX</span>
+            QuoteSystemX
+          </a>
+          <p>Autonomous algorithmic trading systems. Engineering precision since 2024.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Products</h5>
+          <ul>
+            <li><a href="products.html">RecipientOFQuotes</a></li>
+            <li><a href="products.html">Worker</a></li>
+            <li><a href="products.html">Gorgonia</a></li>
+            <li><a href="products.html">Emulator</a></li>
+            <li><a href="forgejo-runner-operator.html">Forgejo Runner Operator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="technology.html">Technology</a></li>
+            <li><a href="research.html">Research</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Connect</h5>
+          <ul>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://github.com/QuoteSystemX" target="_blank">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 QuoteSystemX. All rights reserved.</span>
+        <div class="footer-social">
+          <a href="https://github.com/QuoteSystemX" target="_blank">GitHub</a>
+          <a href="mailto:contact@quotesystemx.io">Email</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

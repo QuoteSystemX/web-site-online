@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>QuoteSystemX — Autonomous Algorithmic Trading</title>
+  <meta name="description" content="QuoteSystemX builds algorithmic trading software for the TON blockchain in Go, and an open source Kubernetes operator for Forgejo Actions runners.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,6 +23,7 @@
         <li><a href="technology.html">Technology</a></li>
         <li><a href="products.html">Products</a></li>
         <li><a href="research.html">Research</a></li>
+        <li><a href="forgejo-runner-operator.html">Open Source</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
       <button class="hamburger" aria-label="Toggle menu">
@@ -39,35 +41,13 @@
         <span class="highlight">Engineered for Precision</span>
       </h1>
       <p>
-        QuoteSystemX builds autonomous algorithmic trading systems powered by
-        reinforcement learning, lock-free concurrency, and real-time market data.
-        No humans in the loop — just deterministic, race-condition-free Go.
+        QuoteSystemX develops algorithmic trading software for the TON blockchain:
+        real-time quotes, reinforcement learning models and an exchange emulator
+        to test them on. Written in Go.
       </p>
       <div class="hero-actions">
         <a href="products.html" class="btn btn-primary">Explore Products</a>
         <a href="research.html" class="btn btn-secondary">Research →</a>
-      </div>
-      <div class="hero-stats-grid">
-        <div class="hero-stat">
-          <div class="hero-stat-value">99.97%</div>
-          <div class="hero-stat-label">Uptime</div>
-          <div class="stat-row"><span class="badge up">↑ 0.02%</span></div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-value">&lt;15μs</div>
-          <div class="hero-stat-label">Avg. Latency</div>
-          <div class="stat-row"><span class="badge up">↑ 2.1μs</span></div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-value">1.7B</div>
-          <div class="hero-stat-label">Quotes/Day</div>
-          <div class="stat-row"><span class="badge up">↑ 12.4%</span></div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-value">4.2</div>
-          <div class="hero-stat-label">Sharpe Ratio</div>
-          <div class="stat-row"><span class="badge neutral">● Kelly</span></div>
-        </div>
       </div>
     </div>
   </section>
@@ -77,21 +57,19 @@
       <div class="section-tag">Technology Stack</div>
       <h2 class="section-title">Built on Modern Infrastructure</h2>
       <p class="section-subtitle">
-        Go 1.23+, lock-free concurrency, k3s orchestration, and ClickHouse analytics.
-        Every component is designed for zero-copy throughput and sub-millisecond decisions.
+        Go services on a k3s cluster, with PostgreSQL for state and ClickHouse for market history.
       </p>
       <div class="tech-stack">
-        <span class="tech-badge">Go 1.23+</span>
+        <span class="tech-badge">Go 1.26+</span>
         <span class="tech-badge">PostgreSQL</span>
         <span class="tech-badge">ClickHouse</span>
         <span class="tech-badge">k3s + Helmfile</span>
         <span class="tech-badge">VictoriaMetrics</span>
         <span class="tech-badge">Grafana</span>
-        <span class="tech-badge">TON / StonFi</span>
-        <span class="tech-badge">Binance API</span>
-        <span class="tech-badge">Bybit API</span>
+        <span class="tech-badge">TON / STON.fi</span>
+        <span class="tech-badge">Omniston</span>
         <span class="tech-badge">model-ML</span>
-        <span class="tech-badge">Gorgonia</span>
+        <span class="tech-badge">RabbitMQ</span>
         <span class="tech-badge">WebSocket</span>
       </div>
     </div>
@@ -102,29 +80,44 @@
       <div class="section-tag">Products</div>
       <h2 class="section-title">Our Platform</h2>
       <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">
-        A distributed, fault-tolerant ecosystem of services working in concert.
+        Separate services that work together, in active development.
       </p>
       <div class="grid-2">
         <div class="card">
           <div class="card-icon green">RQ</div>
           <h3>RecipientOFQuotes</h3>
-          <p>Core trading engine. Collects real-time quotes via WebSocket, calculates technical indicators (RSI, MACD, Bollinger, ATR), runs RL models, and executes trades using Kelly Criterion sizing.</p>
+          <p>Trading application. Collects real-time STON.fi quotes over WebSocket, calculates technical indicators (RSI, MACD, Bollinger, ATR), runs a reinforcement learning model per trading pair and sizes positions by the Kelly criterion.</p>
         </div>
         <div class="card">
           <div class="card-icon blue">WK</div>
           <h3>RecipientOFQuotes-Worker</h3>
-          <p>Analytics and optimization layer. Genetic algorithm optimization, A/B testing of strategies, Meta Learning and Transfer Learning for continuous model improvement.</p>
+          <p>Background optimization. A genetic search looks for better model settings on stored quotes, and the winner is checked on newer days the search has not seen.</p>
         </div>
         <div class="card">
           <div class="card-icon amber">GN</div>
-          <h3>Gorgonia Service</h3>
-          <p>Neural network price prediction service. Model versioning, ClickHouse storage, REST and WebSocket APIs. Built on the Gorgonia library for Go-native deep learning.</p>
+          <h3>RecipientOFQuotes-Gorgonia</h3>
+          <p>Forecasting service. Trains neural networks on market data, keeps their versions and serves predictions over REST and WebSocket, with canary and blue-green deployments.</p>
         </div>
         <div class="card">
           <div class="card-icon red">EM</div>
-          <h3>StonFi Emulator</h3>
-          <p>Full-featured, mathematically accurate emulator of the StonFi DEX on TON blockchain. Safe strategy validation without mainnet risk. Used by all researchers.</p>
+          <h3>STON.fi Emulator</h3>
+          <p>A stand that imitates the STON.fi exchange on TON: its REST API, Omniston, TON Center and on-chain swaps. The trading application is tested on it without mainnet risk.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-tag">Open Source</div>
+      <h2 class="section-title">Forgejo Runner Operator</h2>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-xl);">
+        A Kubernetes operator that runs Forgejo Actions jobs in ephemeral pods, one fresh pod per job.
+        It scales with the job queue, down to zero. Early development, Apache 2.0.
+      </p>
+      <div class="hero-actions">
+        <a href="forgejo-runner-operator.html" class="btn btn-primary">About the Operator</a>
+        <a href="https://github.com/QuoteSystemX/forgejo-runner-operator" target="_blank" class="btn btn-secondary">GitHub</a>
       </div>
     </div>
   </section>
@@ -134,18 +127,18 @@
       <div class="section-tag">Engineering</div>
       <h2 class="section-title">Correctness Before Cleverness</h2>
       <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">
-        Every trading decision has financial consequence. We write deterministic,
-        race-condition-free Go — always with -race, always with regression tests.
+        Every trading decision has financial consequence. We write
+        carefully tested Go and check it with the race detector.
       </p>
       <div class="metrics-row">
         <div class="metric-card">
-          <div class="metric-value">100%</div>
-          <div class="metric-label">Go Standard Library</div>
-          <div class="metric-change">No unnecessary dependencies</div>
+          <div class="metric-value">stdlib</div>
+          <div class="metric-label">First</div>
+          <div class="metric-change">A new dependency needs a reason</div>
         </div>
         <div class="metric-card">
           <div class="metric-value">-race</div>
-          <div class="metric-label">All Tests Pass</div>
+          <div class="metric-label">Go Race Detector</div>
           <div class="metric-change">Concurrency bugs = financial bugs</div>
         </div>
         <div class="metric-card">
@@ -156,7 +149,7 @@
         <div class="metric-card">
           <div class="metric-value">Kelly</div>
           <div class="metric-label">Position Sizing</div>
-          <div class="metric-change">No hardcoded lot sizes</div>
+          <div class="metric-change">Sized from measured results</div>
         </div>
       </div>
     </div>
@@ -179,6 +172,7 @@
             <li><a href="products.html">Worker</a></li>
             <li><a href="products.html">Gorgonia</a></li>
             <li><a href="products.html">Emulator</a></li>
+            <li><a href="forgejo-runner-operator.html">Forgejo Runner Operator</a></li>
           </ul>
         </div>
         <div class="footer-col">

@@ -22,6 +22,7 @@
         <li><a href="technology.html">Technology</a></li>
         <li><a href="products.html">Products</a></li>
         <li><a href="research.html">Research</a></li>
+        <li><a href="forgejo-runner-operator.html">Open Source</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
       <button class="hamburger" aria-label="Toggle menu">
@@ -36,7 +37,7 @@
     <div class="container">
       <h1>About QuoteSystemX</h1>
       <div class="accent-line"></div>
-      <p>We build autonomous systems for algorithmic cryptocurrency trading. Engineering correctness, system reliability, and code quality are non-negotiable constraints, not tradeoffs.</p>
+      <p>We build software for algorithmic cryptocurrency trading, and care about correctness, reliability and code quality.</p>
     </div>
   </section>
 
@@ -52,9 +53,9 @@
             correctness, system reliability, and code quality define every decision we make.
           </p>
           <p style="color: var(--text-secondary); line-height: 1.8;">
-            Our systems process real-time quotes from multiple exchanges (Binance, Bybit, StonFi),
-            make trading decisions using RL agents, and execute orders — all without human
-            intervention. The emulator validates every strategy before production deployment.
+            Our software collects real-time quotes from the STON.fi exchange on TON, makes decisions
+            with reinforcement learning models and sizes positions by the Kelly criterion. It is in
+            active development and is tested on our own emulator of the exchange.
           </p>
         </div>
         <div>
@@ -77,7 +78,7 @@
       <div class="section-tag">Leadership</div>
       <h2 class="section-title">Team</h2>
       <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">
-        Autonomous agents working in concert — that is our development team, not assistants.
+        One engineer and a team of AI agents.
       </p>
       <div class="team-grid">
         <div class="team-card">
@@ -102,7 +103,7 @@
           <div class="avatar">RL</div>
           <h4>RL Research</h4>
           <div class="role">Algorithm Development</div>
-          <p>Continuous improvement through Meta Learning cycles. New strategies discovered, validated, and deployed autonomously.</p>
+          <p>Reinforcement learning models, the search for their settings and their evaluation on unseen data.</p>
         </div>
       </div>
     </div>
@@ -112,40 +113,35 @@
     <div class="container">
       <div class="section-tag">Timeline</div>
       <h2 class="section-title">Our Journey</h2>
-      <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">From concept to autonomous trading platform.</p>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">When the projects started.</p>
       <div class="two-col-layout">
         <div class="timeline">
           <div class="timeline-item">
-            <h4>Foundation</h4>
-            <div class="date">Q1 2024</div>
-            <p>QuoteSystemX founded. Core architecture designed around Go, lock-free concurrency, and RL-driven trading.</p>
+            <h4>RecipientOFQuotes &amp; Gorgonia</h4>
+            <div class="date">Q1 2025</div>
+            <p>The trading application and the forecasting service.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>Worker</h4>
+            <div class="date">Q2 2025</div>
+            <p>Background optimization of the trading model.</p>
           </div>
           <div class="timeline-item">
             <h4>model-ML Library</h4>
-            <div class="date">Q2 2024</div>
-            <p>Internal Go library for reinforcement learning completed. Lock-free queues, adaptive caching (LRU/LFU/ARC), Q-learning through deep neural networks.</p>
-          </div>
-          <div class="timeline-item">
-            <h4>RecipientOFQuotes</h4>
-            <div class="date">Q3 2024</div>
-            <p>Core trading engine goes live. Real-time WebSocket quotes, technical indicators, RL model inference, Kelly Criterion execution.</p>
+            <div class="date">Q3 2025</div>
+            <p>The Go library of reinforcement learning models shared by the services.</p>
           </div>
         </div>
         <div class="timeline">
           <div class="timeline-item">
-            <h4>StonFi Emulator</h4>
-            <div class="date">Q4 2024</div>
-            <p>Full-featured DEX emulator launched. Mathematically accurate simulation of TON blockchain trading. Strategy validation without mainnet risk.</p>
+            <h4>STON.fi Emulator</h4>
+            <div class="date">Q4 2025</div>
+            <p>A stand that imitates the exchange, so that the application can be tested without mainnet risk.</p>
           </div>
           <div class="timeline-item">
-            <h4>Worker &amp; Gorgonia</h4>
-            <div class="date">Q1 2025</div>
-            <p>Analytics layer and neural prediction service deployed. Genetic optimization, A/B testing, model versioning with ClickHouse.</p>
-          </div>
-          <div class="timeline-item">
-            <h4>Autonomous Pipeline</h4>
-            <div class="date">Q2 2025</div>
-            <p>Full autonomy achieved. New strategies discovered, validated in emulator, deployed to production — no human in the loop.</p>
+            <h4>Forgejo Runner Operator</h4>
+            <div class="date">Q4 2026</div>
+            <p>Our open source project: <a href="forgejo-runner-operator.html">CI runners for Forgejo Actions on Kubernetes</a>, started as a copy of the project by duchaineo1.</p>
           </div>
         </div>
       </div>
@@ -161,17 +157,17 @@
         <div class="card">
           <div class="card-icon green">01</div>
           <h3>Go is the Default</h3>
-          <p>Standard library first. External dependencies require justification. Lock-free concurrency patterns over mutexes. We own our implementation.</p>
+          <p>Standard library first. External dependencies require justification. Lock-free concurrency patterns over mutexes.</p>
         </div>
         <div class="card">
           <div class="card-icon blue">02</div>
           <h3>Observability is Not Optional</h3>
-          <p>Circuit breakers, structured logging, distributed tracing, and alerting are built in from day one. If it can't be monitored, it can't be trusted.</p>
+          <p>Circuit breakers, structured logging, distributed tracing and metrics are part of the services. If it can't be monitored, it can't be trusted.</p>
         </div>
         <div class="card">
           <div class="card-icon amber">03</div>
-          <h3>Autonomy at Every Layer</h3>
-          <p>Our trading system runs without humans. Our development system runs without humans. Agents manage their own credentials, strategies, and deployments.</p>
+          <h3>Agents Do the Work, People Decide</h3>
+          <p>AI agents write, test and review much of our code. A person sets the direction and approves what is merged.</p>
         </div>
       </div>
     </div>
@@ -194,6 +190,7 @@
             <li><a href="products.html">Worker</a></li>
             <li><a href="products.html">Gorgonia</a></li>
             <li><a href="products.html">Emulator</a></li>
+            <li><a href="forgejo-runner-operator.html">Forgejo Runner Operator</a></li>
           </ul>
         </div>
         <div class="footer-col">
