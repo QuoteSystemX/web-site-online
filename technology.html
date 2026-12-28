@@ -22,6 +22,7 @@
         <li><a href="technology.html" class="active">Technology</a></li>
         <li><a href="products.html">Products</a></li>
         <li><a href="research.html">Research</a></li>
+        <li><a href="forgejo-runner-operator.html">Open Source</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
       <button class="hamburger" aria-label="Toggle menu">
@@ -36,31 +37,30 @@
     <div class="container">
       <h1>Technology</h1>
       <div class="accent-line"></div>
-      <p>Go 1.23+, lock-free concurrency, reinforcement learning, and real-time market data processing. Every component is designed for zero-copy throughput and sub-millisecond decisions.</p>
+      <p>Go, lock-free concurrency, reinforcement learning and real-time market data.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
       <div class="section-tag">Core Stack</div>
-      <h2 class="section-title">Go. And Only Go.</h2>
-      <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">One language for production. No polyglot complexity. Go 1.23+ with full generics support.</p>
+      <h2 class="section-title">Go at the Core</h2>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">The trading services, the emulator and the machine learning library are written in Go.</p>
       <div class="two-col-layout">
         <div>
           <div class="code-block">
             <span class="keyword">package</span> main<br><br>
             <span class="keyword">import</span> (<br>
-            &nbsp;&nbsp;<span class="string">"context"</span><br>
             &nbsp;&nbsp;<span class="string">"log/slog"</span><br>
-            &nbsp;&nbsp;<span class="string">"github.com/puzpuzpuz/xsync"</span><br>
+            &nbsp;&nbsp;<span class="string">"github.com/puzpuzpuz/xsync/v4"</span><br>
             )<br><br>
+            <span class="keyword">type</span> <span class="type">Quote</span> <span class="keyword">struct</span>{ Price <span class="type">float64</span> }<br><br>
             <span class="keyword">func</span> <span class="func">main</span>() {<br>
             &nbsp;&nbsp;<span class="comment">// Lock-free map for hot paths</span><br>
-            &nbsp;&nbsp;quotes := xsync.NewMapOf[<span class="type">string</span>, <span class="type">*Quote</span>]()<br>
-            &nbsp;&nbsp;<br>
+            &nbsp;&nbsp;quotes := xsync.NewMap[<span class="type">string</span>, <span class="type">*Quote</span>]()<br>
+            &nbsp;&nbsp;quotes.Store(<span class="string">"TON/USDT"</span>, &amp;Quote{Price: <span class="type">5.2</span>})<br><br>
             &nbsp;&nbsp;slog.Info(<span class="string">"system initialized"</span>,<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"engine"</span>, <span class="string">"RecipientOFQuotes"</span>,<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"latency"</span>, <span class="string">"&lt;15μs"</span>,<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"pairs"</span>, quotes.Size(),<br>
             &nbsp;&nbsp;)<br>
             }
           </div>
@@ -69,10 +69,9 @@
           <h3 style="margin-bottom: var(--spacing-md); font-size: 1.25rem;">Key Libraries</h3>
           <ul class="feature-list">
             <li><strong>puzpuzpuz/xsync</strong> — Lock-free concurrent maps for hot paths</li>
-            <li><strong>gorgonia/gorgonia</strong> — Go-native neural network computation graph</li>
-            <li><strong>mark3labs/mcp-go</strong> — MCP server framework for agent communication</li>
-            <li><strong>model-ML</strong> — Internal RL library: lock-free queues, adaptive caching, Q-learning</li>
-            <li><strong>stdlib log/slog</strong> — Structured logging with zero-allocation paths</li>
+            <li><strong>nlpodyssey/spago</strong> — Tensors and gradients under our neural networks</li>
+            <li><strong>model-ML</strong> — Internal RL library: models, lock-free queues, caching</li>
+            <li><strong>stdlib log/slog</strong> — Structured logging</li>
           </ul>
         </div>
       </div>
@@ -84,24 +83,23 @@
       <div class="section-tag">Concurrency</div>
       <h2 class="section-title">Lock-Free by Default</h2>
       <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">
-        Mutexes are the exception, not the rule. Lock-free data structures eliminate
-        contention on hot paths — critical when processing millions of quotes per second.
+        Mutexes are the exception, not the rule: atomics first, then lock-free structures, and a lock only when neither fits.
       </p>
       <div class="grid-3">
         <div class="card">
           <div class="card-icon green">⚡</div>
           <h3>Lock-Free Maps</h3>
-          <p>xsync.MapOf provides concurrent, lock-free map access for symbol-quote mappings, account states, and order books. No GOMAXPROCS scaling issues.</p>
+          <p>xsync.Map gives concurrent access to shared registries and caches without one global lock.</p>
         </div>
         <div class="card">
           <div class="card-icon amber">∞</div>
           <h3>Lock-Free Queues</h3>
-          <p>model-ML provides lock-free SPSC and MPMC queues for inter-goroutine communication. Zero allocations in the hot path. Bounded and unbounded variants.</p>
+          <p>model-ML has lock-free SPSC and MPMC queues for communication between goroutines.</p>
         </div>
         <div class="card">
           <div class="card-icon blue">📊</div>
-          <h3>Adaptive Caching</h3>
-          <p>LRU, LFU, and ARC caching strategies with lock-free read paths. Self-tuning based on access patterns. Critical for market data replay and indicator calculations.</p>
+          <h3>Caching</h3>
+          <p>An LRU cache with a time to live, a manager for several caches, and their telemetry.</p>
         </div>
       </div>
     </div>
@@ -112,23 +110,23 @@
       <div class="section-tag">Machine Learning</div>
       <h2 class="section-title">Reinforcement Learning Stack</h2>
       <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">
-        model-ML is our internal Go library for reinforcement learning. Written in Go — no Python bridge, no CGo overhead.
+        model-ML is our internal Go library for reinforcement learning, without a Python bridge. <a href="products.html#model-ml">See all it can do</a>.
       </p>
       <div class="grid-3">
         <div class="card">
           <div class="card-icon green">DQN</div>
           <h3>Deep Q-Networks</h3>
-          <p>State-of-the-art DQN implementation with experience replay, target networks, and double Q-learning. Built on lock-free memory management for GPU awareness.</p>
+          <p>DQN, Double, Dueling, Rainbow and Bootstrapped DQN, with target networks and prioritised experience replay.</p>
         </div>
         <div class="card">
           <div class="card-icon blue">GR</div>
           <h3>Genetic Optimization</h3>
-          <p>Population-based hyperparameter optimization. Crossover, mutation, and selection operators implemented in pure Go. Parallel fitness evaluation across worker pool.</p>
+          <p>The worker breeds model settings by crossover and mutation and scores each candidate by a replay of stored quotes.</p>
         </div>
         <div class="card">
           <div class="card-icon amber">ML</div>
           <h3>Meta Learning</h3>
-          <p>Continuous learning across trading sessions. Transfer learning between market regimes. Model versioning and A/B testing in production with automated rollback.</p>
+          <p>Reptile meta-training and transfer of weights for DQN models.</p>
         </div>
       </div>
     </div>
@@ -139,7 +137,7 @@
       <div class="section-tag">Infrastructure</div>
       <h2 class="section-title">Cloud-Native Deployment</h2>
       <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">
-        k3s on bare metal. Helmfile for everything. Longhorn for persistent storage. VictoriaMetrics for observability.
+        k3s on our own servers, deployed with Helmfile. Longhorn for storage, VictoriaMetrics for metrics.
       </p>
       <div class="grid-4">
         <div class="card" style="text-align: center; padding: var(--spacing-lg);">
@@ -162,15 +160,15 @@
       <div class="grid-3" style="margin-top: var(--spacing-lg);">
         <div class="card">
           <h3>PostgreSQL</h3>
-          <p>Relational state for accounts, orders, and configuration. ACID compliance where it matters.</p>
+          <p>State of the services: orders, the capital journal, background tasks and the model registry.</p>
         </div>
         <div class="card">
           <h3>ClickHouse</h3>
-          <p>Time-series analytics. Market data, model metrics, performance statistics. Columnar storage for fast aggregations.</p>
+          <p>Market history: quotes, pool states and pool operations.</p>
         </div>
         <div class="card">
           <h3>Grafana</h3>
-          <p>Real-time dashboards. System metrics, trading performance, model accuracy. Every component exposes /metrics.</p>
+          <p>Dashboards for the services, the models and the cluster.</p>
         </div>
       </div>
     </div>
@@ -184,7 +182,7 @@
             <span class="logo-icon">QSX</span>
             QuoteSystemX
           </a>
-          <p>Autonomous algorithmic trading systems. Engineering precision since 2024.</p>
+          <p>Autonomous algorithmic trading systems. Engineering precision since 2025.</p>
         </div>
         <div class="footer-col">
           <h5>Products</h5>
@@ -193,6 +191,7 @@
             <li><a href="products.html">Worker</a></li>
             <li><a href="products.html">Gorgonia</a></li>
             <li><a href="products.html">Emulator</a></li>
+            <li><a href="forgejo-runner-operator.html">Forgejo Runner Operator</a></li>
           </ul>
         </div>
         <div class="footer-col">

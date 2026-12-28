@@ -22,6 +22,7 @@
         <li><a href="technology.html">Technology</a></li>
         <li><a href="products.html">Products</a></li>
         <li><a href="research.html" class="active">Research</a></li>
+        <li><a href="forgejo-runner-operator.html">Open Source</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
       <button class="hamburger" aria-label="Toggle menu">
@@ -36,7 +37,7 @@
     <div class="container">
       <h1>Research</h1>
       <div class="accent-line"></div>
-      <p>Financial mathematics, reinforcement learning, and optimal position sizing. Our research is validated through the emulator before any production deployment.</p>
+      <p>Reinforcement learning and position sizing for trading on a decentralized exchange.</p>
     </div>
   </section>
 
@@ -45,7 +46,7 @@
       <div class="section-tag">Position Sizing</div>
       <h2 class="section-title">Kelly Criterion</h2>
       <p class="section-subtitle" style="margin-bottom: var(--spacing-xl);">
-        The mathematical foundation of every position we take. No hardcoded lot sizes, no intuition — just optimal growth.
+        How large a position should be, given how often it wins and how much it wins or loses.
       </p>
       <div class="two-col-layout">
         <div>
@@ -58,9 +59,9 @@
           <div style="margin-top: var(--spacing-lg);">
             <p style="color: var(--text-secondary); line-height: 1.8;">
               The Kelly Criterion maximizes the expected logarithm of wealth. In trading,
-              it prevents overbetting (risk of ruin) and underbetting (suboptimal growth).
-              Every strategy's Kelly fraction is computed dynamically based on historical
-              win rates, current volatility, and regime detection.
+              it guards against overbetting (risk of ruin) and underbetting (slow growth).
+              Our estimate comes from the settled trades of each pair, and a limit on
+              the open stake applies on top of it.
             </p>
           </div>
         </div>
@@ -68,11 +69,10 @@
           <div class="card" style="border-color: var(--border-accent);">
             <h3 style="color: var(--accent); margin-bottom: var(--spacing-md);">Why Kelly?</h3>
             <ul class="feature-list">
-              <li><strong>Mathematically optimal</strong> — Maximizes long-term growth rate</li>
-              <li><strong>Risk-aware</strong> — Naturally sizes down in high-volatility regimes</li>
-              <li><strong>No parameters</strong> — Only requires win probability and odds</li>
-              <li><strong>Bankroll preservation</strong> — Cannot bet more than edge allows</li>
-              <li><strong>Fraud detection</strong> — Sudden Kelly deviations trigger circuit breakers</li>
+              <li><strong>Growth</strong> — Maximizes the long-term growth rate</li>
+              <li><strong>No edge</strong> — The fraction is zero without a positive expectation</li>
+              <li><strong>Few inputs</strong> — Win probability and the size of wins and losses</li>
+              <li><strong>Needs data</strong> — An estimate from few trades is not trusted</li>
             </ul>
           </div>
         </div>
@@ -85,23 +85,23 @@
       <div class="section-tag">Reinforcement Learning</div>
       <h2 class="section-title">RL-Based Trading</h2>
       <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">
-        We treat trading as a sequential decision problem. The agent learns optimal policies through continuous interaction with market data.
+        We treat trading as a sequential decision problem: the agent learns from the results of its decisions.
       </p>
       <div class="grid-3">
         <div class="card">
           <div class="card-icon green">DQN</div>
           <h3>Deep Q-Networks</h3>
-          <p>State: market indicators, order book, portfolio. Action: buy/sell/hold quantities. Reward: PnL with risk penalty. Experience replay breaks temporal correlations.</p>
+          <p>State: market inputs and the portfolio. Action: buy, sell or hold. Reward: the result of a trade after fees and gas. Experience replay breaks temporal correlations.</p>
         </div>
         <div class="card">
           <div class="card-icon blue">PP</div>
           <h3>Policy Gradients</h3>
-          <p>Direct policy optimization for continuous action spaces. PPO and A2C implementations with generalized advantage estimation (GAE).</p>
+          <p>Models that learn the policy itself: A2C, A3C and PPO. PPO uses generalized advantage estimation (GAE).</p>
         </div>
         <div class="card">
-          <div class="card-icon amber">MV</div>
-          <h3>Multi-Agent Systems</h3>
-          <p>Multiple RL agents operating on different timeframes and instruments. Centralized critic, decentralized execution (CTDE) architecture.</p>
+          <div class="card-icon amber">AS</div>
+          <h3>Algorithm Selection</h3>
+          <p>Several algorithms learn side by side, and a bandit (ESBAS) chooses which of them decides. Implemented in model-ML.</p>
         </div>
       </div>
     </div>
@@ -112,38 +112,28 @@
       <div class="section-tag">Technical Indicators</div>
       <h2 class="section-title">Market Signal Processing</h2>
       <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">
-        Every indicator is computed in zero-copy Go pipelines. No unnecessary allocations — every nanosecond counts.
+        Indicators calculated from live quotes.
       </p>
-      <div class="grid-3">
+      <div class="grid-2">
         <div class="card">
           <div class="card-icon green">RSI</div>
           <h3>RSI</h3>
-          <p>Relative Strength Index with customizable periods and smoothing. Wilder's and exponential variants. Oversold/overbought regime detection.</p>
+          <p>Relative Strength Index: the speed of recent price changes, a sign of an overbought or oversold market.</p>
         </div>
         <div class="card">
           <div class="card-icon blue">MACD</div>
           <h3>MACD</h3>
-          <p>Moving Average Convergence Divergence. Signal line crossovers, histogram divergence, and momentum regime classification.</p>
+          <p>Moving Average Convergence Divergence: the momentum of a trend from two moving averages and a signal line.</p>
         </div>
         <div class="card">
           <div class="card-icon amber">BB</div>
           <h3>Bollinger Bands</h3>
-          <p>Volatility-based envelopes. Band width indicates market regime. Squeeze detection for breakout prediction.</p>
+          <p>Volatility-based envelopes around a moving average. The width of the band shows how calm the market is.</p>
         </div>
         <div class="card">
           <div class="card-icon red">ATR</div>
           <h3>ATR</h3>
-          <p>Average True Range for volatility-adjusted position sizing. Used as direct input to Kelly Criterion calculation.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon green">OB</div>
-          <h3>Order Book</h3>
-          <p>Real-time order book imbalance, depth pressure, and bid-ask spread analysis. Microstructure signals for short-term prediction.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon blue">VF</div>
-          <h3>Volume Profile</h3>
-          <p>Volume-weighted price levels. High-volume nodes as support/resistance. Delta analysis for directional conviction.</p>
+          <p>Average True Range: how far the price usually moves in one period.</p>
         </div>
       </div>
     </div>
@@ -154,25 +144,21 @@
       <div class="section-tag">Optimization</div>
       <h2 class="section-title">Meta Learning &amp; Transfer Learning</h2>
       <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">
-        Models don't stay static. They learn across trading sessions, adapt to new regimes, and continuously improve.
+        Starting a new model from what earlier ones have learned.
       </p>
       <div class="two-col-layout">
         <div class="card">
           <div class="card-icon amber">ML</div>
           <h3>Meta Learning</h3>
           <p style="color: var(--text-secondary); line-height: 1.7;">
-            Model-agnostic meta-learning (MAML) enables rapid adaptation to new market conditions.
-            After just K=10 episodes in a new regime, the model achieves near-optimal performance.
-            The outer loop runs continuously on the Worker service.
+            Reptile trains one starting point over many tasks, so that a DQN model needs less data to adapt to a new one. Implemented in model-ML.
           </p>
         </div>
         <div class="card">
           <div class="card-icon blue">TL</div>
           <h3>Transfer Learning</h3>
           <p style="color: var(--text-secondary); line-height: 1.7;">
-            Knowledge from liquid markets transfers to less liquid ones. Feature extractor layers
-            are frozen, only the policy head is fine-tuned. Reduces cold-start time by 80%.
-            Cross-exchange and cross-instrument transfer supported.
+            The weights of a trained DQN model become the start of another, instead of random ones. Implemented in model-ML.
           </p>
         </div>
       </div>
@@ -187,7 +173,7 @@
             <span class="logo-icon">QSX</span>
             QuoteSystemX
           </a>
-          <p>Autonomous algorithmic trading systems. Engineering precision since 2024.</p>
+          <p>Autonomous algorithmic trading systems. Engineering precision since 2025.</p>
         </div>
         <div class="footer-col">
           <h5>Products</h5>
@@ -196,6 +182,7 @@
             <li><a href="products.html">Worker</a></li>
             <li><a href="products.html">Gorgonia</a></li>
             <li><a href="products.html">Emulator</a></li>
+            <li><a href="forgejo-runner-operator.html">Forgejo Runner Operator</a></li>
           </ul>
         </div>
         <div class="footer-col">
