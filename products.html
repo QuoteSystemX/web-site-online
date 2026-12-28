@@ -55,6 +55,7 @@
           indicators (RSI, MACD, Bollinger Bands, ATR) and runs a reinforcement learning model for each
           trading pair. Positions are sized by the Kelly criterion. In paper trading mode
           a model first trades without money. The application is tested on our STON.fi emulator.
+          Connectors for Binance and Bybit are in the code as well, switched off today.
         </div>
         <div class="product-meta">
           <span class="product-tag">Go 1.26+</span>
@@ -95,7 +96,8 @@
         <div class="product-desc">
           Trains neural networks of our model-ML library on market data and answers buy, sell or hold for a
           pair. A version is served only if it beats simple baselines on data it has not seen. Versions go
-          live by canary or blue-green deployment, and prediction errors are watched for drift.
+          live by canary or blue-green deployment, can be rolled back, and prediction errors are
+          watched for drift. An autoencoder can check the market for anomalies.
         </div>
         <div class="product-meta">
           <span class="product-tag">Neural Networks</span>
@@ -115,7 +117,7 @@
         <div class="product-desc">
           Imitates the STON.fi exchange for the trading application: the STON.fi REST API, Omniston quotes and
           swaps, and TON Center. Contract code runs in a TVM, so gas and fees are computed, not guessed.
-          Virtual traders can move the market, and network faults can be injected.
+          Swaps follow the pool formulas and respect the slippage limit. Virtual traders can move the market, and network faults can be injected.
         </div>
         <div class="product-meta">
           <span class="product-tag">TON</span>
@@ -148,7 +150,7 @@
         <div class="card">
           <div class="card-icon amber">RL</div>
           <h3>Models</h3>
-          <p>The DQN family with experience replay, and policy models such as A2C, PPO, SAC and TD3.</p>
+          <p>The DQN family with target networks and experience replay, and policy models such as A2C, PPO, SAC and TD3.</p>
         </div>
       </div>
     </div>
