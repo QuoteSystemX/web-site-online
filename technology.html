@@ -51,16 +51,16 @@
           <div class="code-block">
             <span class="keyword">package</span> main<br><br>
             <span class="keyword">import</span> (<br>
-            &nbsp;&nbsp;<span class="string">"context"</span><br>
             &nbsp;&nbsp;<span class="string">"log/slog"</span><br>
             &nbsp;&nbsp;<span class="string">"github.com/puzpuzpuz/xsync/v4"</span><br>
             )<br><br>
+            <span class="keyword">type</span> <span class="type">Quote</span> <span class="keyword">struct</span>{ Price <span class="type">float64</span> }<br><br>
             <span class="keyword">func</span> <span class="func">main</span>() {<br>
             &nbsp;&nbsp;<span class="comment">// Lock-free map for hot paths</span><br>
             &nbsp;&nbsp;quotes := xsync.NewMap[<span class="type">string</span>, <span class="type">*Quote</span>]()<br>
-            &nbsp;&nbsp;<br>
+            &nbsp;&nbsp;quotes.Store(<span class="string">"TON/USDT"</span>, &amp;Quote{Price: <span class="type">5.2</span>})<br><br>
             &nbsp;&nbsp;slog.Info(<span class="string">"system initialized"</span>,<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"engine"</span>, <span class="string">"RecipientOFQuotes"</span>,<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"pairs"</span>, quotes.Size(),<br>
             &nbsp;&nbsp;)<br>
             }
           </div>
@@ -126,7 +126,7 @@
         <div class="card">
           <div class="card-icon amber">ML</div>
           <h3>Meta Learning</h3>
-          <p>Reptile meta-training and transfer of weights for the DQN models.</p>
+          <p>Reptile meta-training and transfer of weights for DQN models.</p>
         </div>
       </div>
     </div>

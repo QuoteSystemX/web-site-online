@@ -486,6 +486,10 @@ a:hover {
   align-items: start;
 }
 
+.two-col-layout > * {
+  min-width: 0;
+}
+
 .code-block {
   background: oklch(0.06 0.015 var(--hue));
   border: 1px solid var(--border);
