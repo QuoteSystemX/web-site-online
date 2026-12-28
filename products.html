@@ -133,25 +133,55 @@
   <section class="section">
     <div class="container">
       <div class="section-tag">Shared Infrastructure</div>
-      <h2 class="section-title">model-ML Library</h2>
+      <h2 class="section-title" id="model-ml">model-ML Library</h2>
       <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">
-        Our internal Go library of reinforcement learning models and the infrastructure they run on.
+        Our internal Go library of reinforcement learning models and the infrastructure they run on. This is what the library can do; our services use a part of it.
       </p>
       <div class="grid-3">
         <div class="card">
+          <div class="card-icon green">RL</div>
+          <h3>Reinforcement Learning</h3>
+          <p>Q-learning, the DQN family (Double, Dueling, Rainbow, Bootstrapped, recurrent), A2C, A3C, PPO with LSTM and CNN variants, discrete SAC, and TD3 for a continuous position size.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon blue">TL</div>
+          <h3>Learning Methods</h3>
+          <p>Prioritised experience replay, a reward from the result of a trade net of fees and gas, Reptile meta-learning and transfer of weights for DQN, Double and Dueling DQN, and a bandit (ESBAS) that chooses among several algorithms.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon amber">HP</div>
+          <h3>Automatic Search</h3>
+          <p>Hyperparameters by random and grid search, Hyperband, Gaussian process and evolution, and a search for the hidden layers of DQN, Double, Dueling and Rainbow.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon green">NN</div>
+          <h3>Neural Networks</h3>
+          <p>LSTM, convolution and noisy layers, GAN and CycleGAN, optimizers from SGD to Adam, mixed precision and pruning. Distillation of a policy into a small network, and federated averaging of networks. Computes on the CPU.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon blue">EX</div>
+          <h3>Explainable Decisions</h3>
+          <p>The contribution of each input to a decision: Shapley values, integrated gradients, layer-wise relevance propagation and permutation importance.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon amber">OB</div>
+          <h3>Order Book Simulator</h3>
+          <p>A simulated limit order book with a matching engine and market impact models, for tests without a real exchange.</p>
+        </div>
+        <div class="card">
           <div class="card-icon green">LF</div>
-          <h3>Lock-Free Queues</h3>
-          <p>Queues between goroutines: single producer to single consumer (SPSC) and many to many (MPMC).</p>
+          <h3>Lock-Free Core</h3>
+          <p>SPSC, MPMC and UMPSC queues, ring buffers and read-copy-update state for communication between goroutines.</p>
         </div>
         <div class="card">
           <div class="card-icon blue">CA</div>
-          <h3>Caching</h3>
-          <p>An LRU cache with a time to live, a manager for several caches, and their telemetry.</p>
+          <h3>Caching and Storage</h3>
+          <p>An LRU cache with a time to live, a manager for several caches, memory-mapped buffers, and saved state with compression and AES-GCM encryption.</p>
         </div>
         <div class="card">
-          <div class="card-icon amber">RL</div>
-          <h3>Models</h3>
-          <p>The DQN family with target networks and experience replay, and policy models such as A2C, PPO, SAC and TD3.</p>
+          <div class="card-icon amber">OP</div>
+          <h3>Integration</h3>
+          <p>Saving and loading of trained models, export of networks to ONNX, plugins around any model, exact decimals for money, a diagnostic web page, and OpenTelemetry metrics and traces.</p>
         </div>
       </div>
     </div>
@@ -189,7 +219,7 @@
             <span class="logo-icon">QSX</span>
             QuoteSystemX
           </a>
-          <p>Autonomous algorithmic trading systems. Engineering precision since 2024.</p>
+          <p>Autonomous algorithmic trading systems. Engineering precision since 2025.</p>
         </div>
         <div class="footer-col">
           <h5>Products</h5>
