@@ -54,8 +54,8 @@
   <section class="section">
     <div class="container">
       <div class="card" style="border-color: var(--amber);">
-        <h3>Status: early development</h3>
-        <p>There are only trial versions so far, and no stable release. The API is <code>v1alpha1</code> and may still change. Tested with Forgejo 15 and 17.</p>
+        <h3>Version 0.5.0: the first release</h3>
+        <p>Tested with Forgejo 15 and 17. The API is <code>v1alpha1</code> and may still change. <a href="https://github.com/QuoteSystemX/forgejo-runner-operator/releases/tag/v0.5.0" target="_blank">What is in it and how to upgrade</a></p>
       </div>
     </div>
   </section>
@@ -81,12 +81,12 @@
         <div class="card">
           <div class="card-icon amber">DinD</div>
           <h3>With or without Docker</h3>
-          <p>Every job can have its own Docker daemon, or run right in the pod without privileged containers.</p>
+          <p>Every job can have its own Docker daemon, or run right in the pod without privileged containers. With Docker, a job can stay an ordinary user on the node (Kubernetes 1.33 and recent nodes).</p>
         </div>
         <div class="card">
           <div class="card-icon green">⇄</div>
           <h3>Shared Cache</h3>
-          <p>An optional cache server for each set makes <code>actions/cache</code> work across pods.</p>
+          <p>One optional cache server makes <code>actions/cache</code> work for all sets. It keeps everything in S3, without volumes.</p>
         </div>
         <div class="card">
           <div class="card-icon blue">∗</div>
@@ -98,6 +98,21 @@
           <h3>Metrics</h3>
           <p>Prometheus metrics, example alerts and a ready Grafana dashboard.</p>
         </div>
+        <div class="card">
+          <div class="card-icon green">⇅</div>
+          <h3>Fair Queue with Priorities</h3>
+          <p>Repositories share the runners, and rules let important jobs start first. The status of a set says why a job waits.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon blue">×2</div>
+          <h3>Two Replicas</h3>
+          <p>A second operator pod can stand by and take over when the first one stops.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon amber">✓</div>
+          <h3>Signed and Kept Apart</h3>
+          <p>The image and the charts are signed. An example network policy keeps jobs away from the rest of the cluster.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -107,13 +122,13 @@
       <div class="section-tag">Install</div>
       <h2 class="section-title">Try It with Helm</h2>
       <p class="section-subtitle" style="margin-bottom: var(--spacing-xl);">
-        Requires Forgejo 15.0 or newer and Kubernetes 1.29 or newer. Take a trial version from the
-        <a href="https://github.com/QuoteSystemX/forgejo-runner-operator/tags" target="_blank">tags</a>, without the leading <code>v</code>; only those with <code>-rc</code> have a published package.
+        Requires Forgejo 15.0 or newer and Kubernetes 1.29 or newer. Newer versions are on the
+        <a href="https://github.com/QuoteSystemX/forgejo-runner-operator/releases" target="_blank">releases page</a>; leave out the leading <code>v</code>.
       </p>
       <pre class="code-block" tabindex="0"><span class="comment"># the operator</span>
 helm install forgejo-runner-operator \
   oci://ghcr.io/quotesystemx/forgejo-runner-operator \
-  --version X.Y.Z-rc.N \
+  --version 0.5.0 \
   --namespace forgejo-runner-operator --create-namespace
 
 <span class="comment"># a set of runners for an organization</span>
@@ -123,7 +138,7 @@ kubectl -n forgejo-runners create secret generic forgejo-token \
 
 helm install linux \
   oci://ghcr.io/quotesystemx/forgejo-runner-scale-set \
-  --version X.Y.Z-rc.N \
+  --version 0.5.0 \
   --namespace forgejo-runners \
   --set forgejo.url=https://code.example.com \
   --set forgejo.scope.kind=Organization,forgejo.scope.owner=my-org \
@@ -153,7 +168,11 @@ helm install linux \
           <ul class="feature-list">
             <li>The pod of a cancelled job is stopped</li>
             <li>A job whose runner failed before the start gets a new one after about a minute</li>
-            <li>Repositories share the runners fairly</li>
+            <li>A pod that never starts frees its slot</li>
+            <li>Repositories share the runners fairly, and jobs can have priorities</li>
+            <li>Labels stay online while a set has no runners</li>
+            <li>Docker in jobs without root on the node</li>
+            <li>One cache in S3 for all sets</li>
             <li>Images made for ARC work in <code>Host</code> mode</li>
             <li>A Helm chart for sets of runners</li>
           </ul>
