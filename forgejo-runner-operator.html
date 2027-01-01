@@ -54,8 +54,8 @@
   <section class="section">
     <div class="container">
       <div class="card" style="border-color: var(--amber);">
-        <h3>Version 0.5.0: the first release</h3>
-        <p>Tested with Forgejo 15 and 17. The API is <code>v1alpha1</code> and may still change. <a href="https://github.com/QuoteSystemX/forgejo-runner-operator/releases/tag/v0.5.0" target="_blank">What is in it and how to upgrade</a></p>
+        <h3>Current release: 0.6.0</h3>
+        <p>Tested with Forgejo 15 and 17. The API is <code>v1alpha1</code> and may still change. <a href="https://github.com/QuoteSystemX/forgejo-runner-operator/releases/tag/v0.6.0" target="_blank">What is in it and how to upgrade</a></p>
       </div>
     </div>
   </section>
@@ -71,7 +71,7 @@
         <div class="card">
           <div class="card-icon green">0→N</div>
           <h3>Scales with the Queue</h3>
-          <p>One runner per waiting job, up to your maximum, and none when there is nothing to do. A few can be kept warm.</p>
+          <p>One runner per waiting job, up to your maximum, and none when there is nothing to do. A few can be kept ready, and they get the most important job first.</p>
         </div>
         <div class="card">
           <div class="card-icon blue">1:1</div>
@@ -96,7 +96,7 @@
         <div class="card">
           <div class="card-icon amber">∿</div>
           <h3>Metrics</h3>
-          <p>Prometheus metrics, example alerts and a ready Grafana dashboard.</p>
+          <p>Prometheus metrics, example alerts and a ready Grafana dashboard. With Forgejo 17 and a token that can read repositories, they also show how jobs ended and how long they ran.</p>
         </div>
         <div class="card">
           <div class="card-icon green">⇅</div>
@@ -113,6 +113,21 @@
           <h3>Signed and Kept Apart</h3>
           <p>The image and the charts are signed. An example network policy keeps jobs away from the rest of the cluster.</p>
         </div>
+        <div class="card">
+          <div class="card-icon green">⤭</div>
+          <h3>Sets Share Free Slots</h3>
+          <p>If you allow it, a set with a full queue uses what another set leaves free. The total stays the same.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon blue">↻</div>
+          <h3>Lost Jobs Run Again</h3>
+          <p>When a node fails or a pod is evicted, the operator can start the job once more. Off by default. Needs Forgejo 17 and a token with <code>write:repository</code>.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon amber">RBAC</div>
+          <h3>Rights Where Needed</h3>
+          <p>The operator can be limited to the namespaces you name, without access to Secrets and pods of the others.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -128,7 +143,7 @@
       <pre class="code-block" tabindex="0"><span class="comment"># the operator</span>
 helm install forgejo-runner-operator \
   oci://ghcr.io/quotesystemx/forgejo-runner-operator \
-  --version 0.5.0 \
+  --version 0.6.0 \
   --namespace forgejo-runner-operator --create-namespace
 
 <span class="comment"># a set of runners for an organization</span>
@@ -138,7 +153,7 @@ kubectl -n forgejo-runners create secret generic forgejo-token \
 
 helm install linux \
   oci://ghcr.io/quotesystemx/forgejo-runner-scale-set \
-  --version 0.5.0 \
+  --version 0.6.0 \
   --namespace forgejo-runners \
   --set forgejo.url=https://code.example.com \
   --set forgejo.scope.kind=Organization,forgejo.scope.owner=my-org \
@@ -170,6 +185,8 @@ helm install linux \
             <li>A job whose runner failed before the start gets a new one after about a minute</li>
             <li>A pod that never starts frees its slot</li>
             <li>Repositories share the runners fairly, and jobs can have priorities</li>
+            <li>Sets lend each other free slots</li>
+            <li>Jobs lost with their node can run again</li>
             <li>Labels stay online while a set has no runners</li>
             <li>Docker in jobs without root on the node</li>
             <li>One cache in S3 for all sets</li>
