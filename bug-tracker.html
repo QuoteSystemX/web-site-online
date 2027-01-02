@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bug Tracker — QuoteSystemX</title>
+  <meta name="description" content="Self-hosted error tracker for Go services. Works with Sentry SDKs and shows the source lines at the commit the failing release was built from.">
+  <link rel="canonical" href="https://quotesystemx.online/bug-tracker">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bug Tracker">
+  <meta property="og:description" content="A self-hosted error tracker for Go services that shows the source lines at the commit of the failing release.">
+  <meta property="og:url" content="https://quotesystemx.online/bug-tracker">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-logo">
+        <span class="logo-icon">QSX</span>
+        QuoteSystemX
+      </a>
+      <ul class="navbar-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="forgejo-runner-operator.html">Open Source</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>Bug Tracker</h1>
+      <div class="accent-line"></div>
+      <p>A self-hosted error tracker for Go services. It shows what broke, in which release, and the source lines at the exact commit that release was built from.</p>
+      <div class="hero-actions" style="justify-content: center; margin-top: var(--spacing-xl);">
+        <a href="contact.html" class="btn btn-primary">Ask about It</a>
+        <a href="#how-it-works" class="btn btn-secondary">How It Works</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card" style="border-color: var(--amber);">
+        <h3>In development, not published yet</h3>
+        <p>We use it for our own services. We plan to publish the source code, free for noncommercial use. Commercial use will need a separate license from us. A hosted version may follow later. There is no date for either, and nothing to download today.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-tag">The Idea</div>
+      <h2 class="section-title">See the Code That Failed</h2>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-xl);">
+        A compiled Go program reports the function, the file and the line, but not the code. The tracker finds the commit of the release
+        and shows the lines as they were then, not as they are in <code>main</code> today.
+      </p>
+      <figure class="screenshot">
+        <a href="img/bug-tracker-stack-trace.png"><img src="img/bug-tracker-stack-trace.png" width="660" height="475" alt="Stack trace of an error in the tracker: the chain of three errors, then orders/checkout.go with line 17 highlighted, and above the code the author, the title and the short hash of the commit that changed that line last."></a>
+        <figcaption>An issue page of the tracker, with a demo service. Open the image to read the code.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-tag">Features</div>
+      <h2 class="section-title">What It Does</h2>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">
+        From the error to the line of code, and on to a confirmed fix.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon green">SDK</div>
+          <h3>Works with Sentry SDKs</h3>
+          <p>It accepts the Sentry protocol, so a service that already has a Sentry SDK only needs a new DSN. Built and tested first of all for <code>sentry-go</code>.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon blue">{ }</div>
+          <h3>Code of the Failing Release</h3>
+          <p>The release is resolved to a commit, and the lines are read from GitHub, GitLab, Gitea or Forgejo at that commit, with read-only access. If the code cannot be shown, the page says why.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon amber">git</div>
+          <h3>Who Changed the Line</h3>
+          <p>Blame for the lines in the stack trace (GitHub and GitLab), and the commits that touched the files of the error between the release where it first appeared and the one before.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon green">≡</div>
+          <h3>Grouping Made for Go</h3>
+          <p>Go errors are grouped by the place that reported them and the root cause, not by the full text. The same error for another order number stays one issue.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon blue">MCP</div>
+          <h3>Evidence for AI Agents</h3>
+          <p>Error, code, commits, history and related issues in one document, for people, the API and agents through a built-in MCP server. Text that came from the service is marked as untrusted.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon amber">✓</div>
+          <h3>Checks the Fix</h3>
+          <p>An error can become a task in our version of Multica, a task manager for people and AI agents. The issue is closed when the fix is in a running release and the error stays quiet. If it comes back, the task is opened again.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon green">if</div>
+          <h3>Rules, not Guesses</h3>
+          <p>Rules that you set decide what becomes an alert or a task. A rule can run dry first: it records its decisions and sends nothing. There is no language model inside the tracker. Alerts go to email, Slack or a webhook.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon blue">∿</div>
+          <h3>Traces and Monitors</h3>
+          <p>A link to the OpenTelemetry trace of the error, with a summary if the traces are in VictoriaTraces. Uptime and cron monitors, and the public status pages of the services you depend on.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon amber">2FA</div>
+          <h3>Access and Privacy</h3>
+          <p>Sign-in through OpenID Connect, two-factor codes, project access by team if you turn it on, an audit log. Values in fields such as passwords, tokens and cookies, and card numbers, are masked when an event is processed. You can add your own fields and patterns.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="two-col-layout">
+        <div>
+          <div class="section-tag">Architecture</div>
+          <h2 class="section-title">How It Works</h2>
+          <ul class="feature-list" style="margin-top: var(--spacing-lg);">
+            <li>An event is checked, put into a queue in the database and confirmed before it is processed. When too much comes in, the SDK is told to wait</li>
+            <li>A worker masks known secret fields, groups the event and stores it</li>
+            <li>The code and its history are read from your Git server when someone opens the error or a rule needs them, and cached</li>
+            <li>Rules decide about alerts and tasks</li>
+            <li>For an error with a task, the tracker checks after a deploy that the fix is in the release and the error is gone</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="margin-bottom: var(--spacing-md); font-size: 1.25rem;">What It Runs On</h3>
+          <ul class="feature-list">
+            <li>One container with the server and the web interface, written in Go and React</li>
+            <li>SQLite by default, no other services needed</li>
+            <li>PostgreSQL as an option, with several replicas</li>
+            <li>Your own server or Kubernetes</li>
+            <li>A limit on stored events per project, to keep disk use under control</li>
+            <li>Interface in English, Russian and Vietnamese</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-tag">Connect</div>
+      <h2 class="section-title">Your SDK Stays</h2>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-xl);">
+        Set the DSN of your project and send the commit as the release. In the project settings, name the repository
+        and the Go module path, and add a read-only token if the repository is private or if you want blame from GitHub.
+      </p>
+      <pre class="code-block" tabindex="0">err := sentry.<span class="func">Init</span>(sentry.ClientOptions{
+    Dsn:     <span class="string">"https://&lt;key&gt;@bugs.example.com/1"</span>,
+    Release: commit, <span class="comment">// the full commit hash of the build</span>
+})</pre>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-tag">Limits</div>
+      <h2 class="section-title">What It Is Not</h2>
+      <p class="section-subtitle">
+        It does not try to replace everything Sentry does. Go comes first: events from other languages are accepted,
+        and JavaScript source maps work, but code from the repository and grouping are made for Go.
+        There is no session replay.
+      </p>
+      <p class="section-subtitle" style="margin-top: var(--spacing-md); font-size: 0.875rem;">
+        The project began with code from two MIT-licensed projects, go-bug-tracker and GoSnag, and is now developed on its own.
+        Sentry is a trademark of Functional Software, Inc. This project is not connected with it.
+      </p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-logo">
+            <span class="logo-icon">QSX</span>
+            QuoteSystemX
+          </a>
+          <p>Autonomous algorithmic trading systems. Engineering precision since 2025.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Products</h5>
+          <ul>
+            <li><a href="products.html">RecipientOFQuotes</a></li>
+            <li><a href="products.html">Worker</a></li>
+            <li><a href="products.html">Gorgonia</a></li>
+            <li><a href="products.html">Emulator</a></li>
+            <li><a href="bug-tracker.html">Bug Tracker</a></li>
+            <li><a href="forgejo-runner-operator.html">Forgejo Runner Operator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="technology.html">Technology</a></li>
+            <li><a href="research.html">Research</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Connect</h5>
+          <ul>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://github.com/QuoteSystemX" target="_blank">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 QuoteSystemX. All rights reserved.</span>
+        <div class="footer-social">
+          <a href="https://github.com/QuoteSystemX" target="_blank">GitHub</a>
+          <a href="mailto:contact@quotesystemx.io">Email</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

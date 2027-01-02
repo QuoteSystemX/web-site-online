@@ -534,6 +534,24 @@ code {
   flex-shrink: 0;
 }
 
+.screenshot {
+  max-width: 820px;
+}
+
+.screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.screenshot figcaption {
+  margin-top: var(--spacing-sm);
+  color: var(--text-tertiary);
+  font-size: 0.875rem;
+}
+
 .product-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
