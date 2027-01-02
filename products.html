@@ -37,7 +37,7 @@
     <div class="container">
       <h1>Products</h1>
       <div class="accent-line"></div>
-      <p>The parts of our trading platform, all in active development, and the infrastructure tool we publish as open source.</p>
+      <p>The parts of our trading platform, all in active development, and our tools for developers.</p>
     </div>
   </section>
 
@@ -189,6 +189,31 @@
 
   <section class="section">
     <div class="container">
+      <div class="section-tag">Error Tracking</div>
+      <h2 class="section-title">Bug Tracker</h2>
+      <p class="section-subtitle" style="margin-bottom: var(--spacing-xl);">
+        A self-hosted error tracker for Go services. In development, not published yet.
+      </p>
+      <div class="product-card">
+        <div class="product-name">Bug Tracker</div>
+        <div class="product-desc">
+          Accepts errors from Sentry SDKs and shows the source lines at the commit the failing release was built from,
+          with the commits that may have caused the error. AI agents read the same data through MCP.
+          We plan to publish the source code.
+        </div>
+        <div class="product-meta" style="margin-bottom: var(--spacing-lg);">
+          <span class="product-tag">Go</span>
+          <span class="product-tag">Sentry SDK</span>
+          <span class="product-tag">MCP</span>
+          <span class="product-tag">SQLite / PostgreSQL</span>
+        </div>
+        <a href="bug-tracker.html" class="btn btn-secondary">Read more</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
       <div class="section-tag">Open Source</div>
       <h2 class="section-title">Forgejo Runner Operator</h2>
       <p class="section-subtitle" style="margin-bottom: var(--spacing-xl);">
@@ -228,6 +253,7 @@
             <li><a href="products.html">Worker</a></li>
             <li><a href="products.html">Gorgonia</a></li>
             <li><a href="products.html">Emulator</a></li>
+            <li><a href="bug-tracker.html">Bug Tracker</a></li>
             <li><a href="forgejo-runner-operator.html">Forgejo Runner Operator</a></li>
           </ul>
         </div>
